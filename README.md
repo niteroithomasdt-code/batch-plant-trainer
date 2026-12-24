@@ -12,11 +12,16 @@ moisture tests, tolerances, and procedures.
 1. **Lessons** — what batching is, mix design parts (cement, fly ash/slag, stone,
    sand, water, admixtures), SSD and aggregate moisture correction, water-cement
    ratio, slump, air, yield, batch sequence/timing, scale tolerances, common mistakes.
-2. **Simulator** — pick a training mix (3000 / 4000 / 5000 PSI, flowable fill),
-   load size 1–10 yd, and sand/stone moisture + absorption. Calculates dry target
-   weights, moisture-corrected (wet) scale weights, free water withheld from
-   aggregates, batch water to add (lb and gallons), admixture dose, and w/c.
-   Shows a batch ticket and runs an animated batching sequence with scale readouts.
+2. **Simulator (live load)** — landscape control room: animated plant monitor
+   (sand/stone bins, cement silo, water tank, weigh hopper, moving conveyor,
+   mixer truck 314 with rotating drum and rising load level, material streams,
+   slump cone) beside a sequenced button panel. Press in order: select mix +
+   yards, charge aggregates, charge cement, add water, admixture, mix, check
+   slump, discharge/ticket. Out-of-order presses get plain feedback. Auto mode
+   runs each step to target; manual mode is hold-to-charge — release near target,
+   overshoot/undershoot drives tolerance lights, slump result, and ticket
+   variance. HOLD pauses plant and timers; RESET empties. Moisture inputs drive
+   the corrected targets and water withheld.
 3. **Practice** — shuffled scenarios (moisture swings, short load, site water
    within the w/c limit, scale tolerances, stale moisture, empty admixture tote),
    multiple choice plus numeric entry, instant feedback with worked math, score tracking.

@@ -87,6 +87,55 @@ footer{text-align:center;color:#9aa5af;padding:20px}
  .readout .val{font-size:36px}
  footer{padding:8px}
 }
+
+/* Live load plant */
+.plant-wrap{background:linear-gradient(180deg,#101820,#050705);border:2px solid #2c3a2c;border-radius:12px;padding:6px;margin:10px 0}
+.plant-svg{width:100%;height:auto;display:block}
+.plant-label{fill:#cfd6dd;font-size:15px;font-weight:bold;font-family:Arial}
+.plant-small{fill:#9fd89f;font-size:12px;font-family:Courier New,monospace}
+.bin-body{fill:#2b3036;stroke:#8a95a1;stroke-width:3}
+.sand-fill{fill:#d9a441}.stone-fill{fill:#7d8791}.cement-fill{fill:#c9ced4}.water-fill{fill:#2f9be8}
+.silo-body{fill:#39414a;stroke:#aeb8c2;stroke-width:3}
+.tank-body{fill:#17384d;stroke:#6fc3ff;stroke-width:3}
+.hopper-body{fill:#22272d;stroke:#ffb000;stroke-width:3}
+.belt{stroke:#ffb000;stroke-width:10;stroke-linecap:round}
+.belt-line{stroke:#111;stroke-width:3;stroke-dasharray:14 12}
+.belt-running{animation:beltmove .35s linear infinite}
+@keyframes beltmove{to{stroke-dashoffset:-26}}
+.stream{stroke-width:7;stroke-linecap:round;opacity:0;stroke-dasharray:4 10}
+.stream.on{opacity:.95;animation:flowmove .28s linear infinite}
+@keyframes flowmove{to{stroke-dashoffset:-14}}
+.stream-agg{stroke:#d9a441}.stream-cement{stroke:#e8edf2}.stream-water{stroke:#54c1ff}.stream-discharge{stroke:#9aa5af}
+.particle{fill:#ffd27a;opacity:0}
+.particles.on .particle{opacity:1;animation:fall .7s linear infinite}
+.particles.on .particle:nth-child(2){animation-delay:.18s}.particles.on .particle:nth-child(3){animation-delay:.36s}.particles.on .particle:nth-child(4){animation-delay:.5s}
+@keyframes fall{from{transform:translateY(-8px)}to{transform:translateY(58px)}}
+.truck-body{fill:#f2f2f2;stroke:#111;stroke-width:3}
+.truck-accent{fill:#ff7a00}
+.drum-body{fill:#dfe5ea;stroke:#111;stroke-width:3}
+.drum-fill{fill:#8a8f94;opacity:.85}
+.drum-stripes{transform-origin:405px 292px}
+.drum-spin{animation:drumspin 1.1s linear infinite}
+.drum-spin-fast{animation:drumspin .38s linear infinite}
+@keyframes drumspin{to{transform:rotate(360deg)}}
+.wheel{fill:#111;stroke:#666;stroke-width:4}
+.cone-body{fill:#ff7a00;stroke:#111;stroke-width:2}
+.slump-patty{fill:#9aa5af;stroke:#555;stroke-width:2;transition:all .8s ease}
+.target-table td,.target-table th{font-size:14px;padding:7px 5px}
+.tol-dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:#3a3f45;border:2px solid #111;vertical-align:middle}
+.tol-dot.green{background:#35c759;box-shadow:0 0 9px #35c759}.tol-dot.red{background:#ff3b30;box-shadow:0 0 9px #ff3b30}.tol-dot.amber{background:#ffb000;box-shadow:0 0 9px #ffb000}
+.seq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.seqbtn{min-height:68px;font-size:17px;line-height:1.15;border-radius:12px;border:3px solid #14181c;border-bottom:7px solid rgba(0,0,0,.5);background:#39414a;color:#fff;padding:8px}
+.seqbtn .num{display:block;font-size:13px;color:#ffd27a;letter-spacing:1px}
+.seqbtn.next{background:#1d9e4b;box-shadow:0 0 16px rgba(53,199,89,.85);animation:pulsebtn 1s ease-in-out infinite alternate}
+.seqbtn.done{background:#14532d;color:#b9f6c9}
+.seqbtn.active{background:#ffb000;color:#111}
+.seqbtn:disabled{opacity:.55}
+@keyframes pulsebtn{from{filter:brightness(.92)}to{filter:brightness(1.18)}}
+.mode-row{display:flex;gap:8px;margin:10px 0}.mode-row button{flex:1}
+.mode-row button.sel{background:#ffb000;color:#111}
+.feedback{min-height:54px;background:#111417;border:2px solid #ffb000;border-radius:10px;padding:10px;font-size:17px;font-weight:bold;color:#ffe2a8;margin:10px 0}
+@media(orientation:landscape) and (min-width:640px){.seqbtn{min-height:60px;font-size:16px}.plant-svg{max-height:46vh}}
 </style>
 </head>
 <body>
@@ -146,18 +195,55 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 <div class="rotate-banner"><span class="rotate-icon">&#8635;</span><span>Turn your phone sideways for the control room — monitor on the left, batch panel buttons on the right.</span><button class="primary crBtn" type="button">Control Room</button></div>
 <div class="control-room">
 <div class="monitor">
-<h2>PLANT MONITOR</h2>
+<h2>PLANT MONITOR — LIVE LOAD</h2>
 <div class="scale" id="scaleRead">SCALE 0 lb</div>
+<div class="plant-wrap">
+<svg class="plant-svg" viewBox="0 0 640 370" role="img" aria-label="Animated batch plant and mixer truck 314">
+<text class="plant-label" x="28" y="24">SAND BIN</text><text class="plant-label" x="132" y="24">STONE BIN</text>
+<path class="bin-body" d="M20 34 H118 L96 128 H42 Z"/><rect id="sandLevel" class="sand-fill" x="34" y="48" width="70" height="66"/>
+<path class="bin-body" d="M126 34 H224 L202 128 H148 Z"/><rect id="stoneLevel" class="stone-fill" x="140" y="48" width="70" height="66"/>
+<rect x="58" y="128" width="22" height="14" fill="#ffb000"/><rect x="164" y="128" width="22" height="14" fill="#ffb000"/>
+<line class="belt" x1="70" y1="190" x2="292" y2="118"/><line id="beltLine" class="belt-line" x1="70" y1="190" x2="292" y2="118"/>
+<text class="plant-small" x="92" y="214">CONVEYOR</text>
+<line id="aggStream" class="stream stream-agg" x1="122" y1="142" x2="292" y2="112"/>
+<g id="aggParticles" class="particles"><circle class="particle" cx="170" cy="132" r="5"/><circle class="particle" cx="205" cy="124" r="4"/><circle class="particle" cx="240" cy="118" r="5"/><circle class="particle" cx="272" cy="112" r="4"/></g>
+<text class="plant-label" x="252" y="42">WEIGH HOPPER</text>
+<path class="hopper-body" d="M248 52 H352 L326 132 H274 Z"/><rect id="hopperLevel" class="stone-fill" x="272" y="116" width="56" height="8"/>
+<text id="hopperRead" class="plant-small" x="262" y="150">0 lb</text>
+<text class="plant-label" x="408" y="24">CEMENT SILO</text>
+<rect class="silo-body" x="402" y="34" width="76" height="150" rx="18"/><rect id="cementLevel" class="cement-fill" x="412" y="58" width="56" height="112"/>
+<path d="M420 184 L392 226 H488 L460 184" fill="#39414a" stroke="#aeb8c2" stroke-width="3"/>
+<line id="cementStream" class="stream stream-cement" x1="405" y1="196" x2="338" y2="112"/>
+<text class="plant-label" x="512" y="24">WATER</text>
+<rect class="tank-body" x="510" y="34" width="92" height="104" rx="14"/><rect id="waterLevel" class="water-fill" x="520" y="58" width="72" height="68"/>
+<line id="waterStream" class="stream stream-water" x1="526" y1="142" x2="352" y2="122"/>
+<line id="dischargeStream" class="stream stream-discharge" x1="312" y1="142" x2="392" y2="238"/>
+<rect x="18" y="338" width="604" height="8" fill="#39414a"/>
+<g id="truck">
+<path class="truck-body" d="M72 282 H150 L176 252 H222 V330 H72 Z"/><rect class="truck-accent" x="72" y="306" width="150" height="16"/>
+<rect x="188" y="262" width="26" height="28" fill="#9fd8ff" stroke="#111" stroke-width="2"/>
+<ellipse class="drum-body" cx="405" cy="292" rx="132" ry="54"/>
+<ellipse id="drumFill" class="drum-fill" cx="405" cy="318" rx="20" ry="8"/>
+<g id="drumStripes" class="drum-stripes"><path d="M310 258 Q405 292 500 326" fill="none" stroke="#ff7a00" stroke-width="13"/><path d="M310 326 Q405 292 500 258" fill="none" stroke="#39414a" stroke-width="9"/></g>
+<text x="372" y="284" font-size="34" font-weight="bold" fill="#111">314</text>
+<text x="330" y="310" font-size="17" font-weight="bold" fill="#111">MUD MONEY</text>
+<circle class="wheel" cx="118" cy="334" r="20"/><circle class="wheel" cx="292" cy="334" r="20"/><circle class="wheel" cx="478" cy="334" r="20"/>
+</g>
+<g id="slumpTest"><text class="plant-label" x="548" y="226">SLUMP</text><path id="slumpCone" class="cone-body" d="M574 238 H602 L612 282 H564 Z"/><ellipse id="slumpPatty" class="slump-patty" cx="588" cy="292" rx="30" ry="7"/><text id="slumpRead" class="plant-small" x="548" y="318">not tested</text></g>
+</svg>
+</div>
 <div class="readouts">
 <div class="readout"><div class="lab">MIX</div><div class="val" id="monMix">-</div></div>
 <div class="readout"><div class="lab">LOAD</div><div class="val" id="monLoad">-</div></div>
 <div class="readout"><div class="lab">BATCH WATER</div><div class="val" id="monWater">-</div></div>
 <div class="readout"><div class="lab">W/C RATIO</div><div class="val" id="monWC">-</div></div>
 <div class="readout"><div class="lab">WATER WITHHELD</div><div class="val" id="monWithheld">-</div></div>
-<div class="readout"><div class="lab">TOTAL BATCH</div><div class="val" id="monTotal">-</div></div>
+<div class="readout"><div class="lab">IN DRUM</div><div class="val" id="monTotal">0 lb</div></div>
 </div>
+<h3>Target vs actual</h3>
+<div id="targetTable"></div>
 <div id="simOut"></div>
-<h3>Charging sequence</h3>
+<h3>Load sequence</h3>
 <div id="steps"></div>
 </div>
 <div class="panel">
@@ -178,14 +264,24 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 <div><label>Stone total moisture %</label><input id="stoneM" type="number" min="0" max="15" step="0.1" value="1.5"></div>
 <div><label>Stone absorption %</label><input id="stoneA" type="number" min="0" max="5" step="0.1" value="0.8"></div>
 </div>
-<button class="pushbtn steel" id="calcBtn" type="button">FIGURE THE BATCH</button>
-<button class="pushbtn green" id="runBtn" type="button">BATCH / RUN</button>
+<div class="mode-row"><button id="autoBtn" class="sel" type="button">AUTO MODE</button><button id="manualBtn" type="button">MANUAL MODE</button><button id="muteBtn" type="button">SOUND ON</button></div>
+<p style="color:#cfd6dd;margin:4px 0">Auto: press each lit button and watch it run. Manual: hold a material button to keep the gate open, release near target. Overshoot shows on the tolerance lights and slump.</p>
+<div class="feedback" id="feedback">Press 1 SELECT MIX + YARDS to start the load.</div>
+<div class="seq-grid">
+<button class="seqbtn" id="btnSelect" type="button"><span class="num">STEP 1</span>SELECT MIX + YARDS</button>
+<button class="seqbtn" id="btnAgg" type="button"><span class="num">STEP 2</span>CHARGE AGGREGATES</button>
+<button class="seqbtn" id="btnCement" type="button"><span class="num">STEP 3</span>CHARGE CEMENT</button>
+<button class="seqbtn" id="btnWater" type="button"><span class="num">STEP 4</span>ADD WATER</button>
+<button class="seqbtn" id="btnAdmix" type="button"><span class="num">STEP 5</span>ADMIXTURE</button>
+<button class="seqbtn" id="btnMix" type="button"><span class="num">STEP 6</span>MIX</button>
+<button class="seqbtn" id="btnSlump" type="button"><span class="num">STEP 7</span>CHECK SLUMP</button>
+<button class="seqbtn" id="btnDischarge" type="button"><span class="num">STEP 8</span>DISCHARGE / TICKET</button>
+</div>
 <button class="pushbtn amber" id="holdBtn" type="button">HOLD</button>
-<button class="pushbtn red" id="resetBtn" type="button">RESET</button>
+<button class="pushbtn red" id="resetBtn" type="button">RESET / EMPTY</button>
 <button class="pushbtn steel crBtn" type="button">CONTROL ROOM (SIDEWAYS)</button>
 <div class="cr-msg" id="crMsg"></div>
 <div class="panel-status" id="panelStatus">READY</div>
-<p style="color:#cfd6dd">Pick a training mix, load size, and today's aggregate moisture. The monitor figures the moisture-corrected scale weights and the water to actually add.</p>
 </div>
 </div>
 </section>
@@ -270,10 +366,27 @@ function toleranceCheck(target,actual,pct){
 function maxAddedWater(currentWaterLb,cementitiousLb,maxWc){
  return Math.max(0,maxWc*cementitiousLb-currentWaterLb);
 }
+
+function variancePct(target,actual){return target?((actual-target)/Math.abs(target)*100):0;}
+function canPressStep(step,current){return step===current;}
+var STEP_NAMES=['Select mix + yards','Charge aggregates','Charge cement','Add water','Admixture','Mix','Check slump','Discharge / ticket'];
+function stepFeedback(step,current){
+ if(step===current)return 'Ready: '+STEP_NAMES[current];
+ if(current>=STEP_NAMES.length)return 'Load complete. Reset to batch another.';
+ return STEP_NAMES[current]+' first.';
+}
+function slumpFromWater(targetSlumpIn,actualBatchWater,targetBatchWater,yards){
+ var extraGalPerYd=((actualBatchWater-targetBatchWater)/8.34)/Math.max(1,yards);
+ return Math.max(0,targetSlumpIn+extraGalPerYd);
+}
+function slumpVerdict(slumpIn,targetSlumpIn){
+ if(Math.abs(slumpIn-targetSlumpIn)<=1)return 'IN SPEC';
+ return slumpIn>targetSlumpIn?'TOO WET':'TOO DRY';
+}
 if(typeof module!=='undefined'&&module.exports){
  module.exports={MIXES:MIXES,dryWeight:dryWeight,wetWeight:wetWeight,freeWater:freeWater,
  waterCementRatio:waterCementRatio,gallons:gallons,batchCalc:batchCalc,
- toleranceCheck:toleranceCheck,maxAddedWater:maxAddedWater};
+ toleranceCheck:toleranceCheck,maxAddedWater:maxAddedWater,variancePct:variancePct,canPressStep:canPressStep,stepFeedback:stepFeedback,slumpFromWater:slumpFromWater,slumpVerdict:slumpVerdict,STEP_NAMES:STEP_NAMES};
 }
 
 if(typeof document!=='undefined'){
@@ -300,117 +413,314 @@ function currentInputs(){
   sandA:parseFloat($('sandA').value)||0,stoneM:parseFloat($('stoneM').value)||0,
   stoneA:parseFloat($('stoneA').value)||0};
 }
+var live={step:0,running:false,held:false,manual:false,muted:false,holding:false,
+ actual:{agg:0,cement:0,water:0,admix:0},activeKey:null,activeStep:-1,raf:null,lastTs:0,
+ mixElapsed:0,slump:null,slumpTarget:4,complete:false};
+var SEQ_IDS=['btnSelect','btnAgg','btnCement','btnWater','btnAdmix','btnMix','btnSlump','btnDischarge'];
+var MAT_KEYS={1:'agg',2:'cement',3:'water',4:'admix'};
+function targets(){
+ if(!lastCalc)return {agg:0,cement:0,water:0,admix:0};
+ return {agg:lastCalc.sandWet+lastCalc.stoneWet,cement:lastCalc.cementitious,
+  water:Math.max(0,lastCalc.batchWater),admix:lastCalc.admixOz};
+}
+function beep(freq){
+ if(live.muted)return;
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+  var ctx=beep.ctx||(beep.ctx=new AC()),o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=freq||880;g.gain.value=0.05;o.connect(g);g.connect(ctx.destination);
+  o.start();o.stop(ctx.currentTime+0.12);
+ }catch(e){}
+}
+function setLamp(id,on){var el=$(id);if(!el)return;if(on){el.classList.add('on');}else{el.classList.remove('on');}}
+function setStatus(t){$('panelStatus').textContent=t;}
+function setFeedback(t){$('feedback').textContent=t;}
+function tolClass(key){
+ var t=targets()[key],a=live.actual[key];
+ if(!t)return a?'red':'green';
+ if(a===0)return '';
+ var pct=(key==='agg')?2:(key==='admix'?3:1);
+ return toleranceCheck(t,a,pct).ok?'green':'red';
+}
+function renderTargets(){
+ var t=targets(),rows=[
+  ['Aggregates (sand+stone wet)',t.agg,live.actual.agg,'lb','agg'],
+  ['Cement + '+(lastMix?lastMix.scmName:'SCM'),t.cement,live.actual.cement,'lb','cement'],
+  ['Batch water added',t.water,live.actual.water,'lb','water'],
+  ['Admixture',t.admix,live.actual.admix,'oz','admix']];
+ var html='<table class="target-table"><tr><th>Material</th><th>Target</th><th>Actual</th><th>Var</th><th></th></tr>';
+ rows.forEach(function(r){
+  html+='<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+' '+r[3]+'</td><td>'+fmt(r[2])+' '+r[3]+'</td><td>'+(r[2]?variancePct(r[1],r[2]).toFixed(1)+'%':'-')+'</td><td><span class="tol-dot '+tolClass(r[4])+'"></span></td></tr>';
+ });
+ html+='</table>';
+ if(lastCalc)html+='<p>Moisture withheld: <b>'+fmt(lastCalc.withheld)+' lb</b> ('+fmt1(gallons(lastCalc.withheld))+' gal) stays out of batch water. Sand wet '+fmt(lastCalc.sandWet)+' lb, stone wet '+fmt(lastCalc.stoneWet)+' lb.</p>';
+ $('targetTable').innerHTML=html;
+}
+function renderSteps(){
+ var html='';
+ STEP_NAMES.forEach(function(name,i){
+  var cls=i<live.step?'step done':(i===live.step?'step on':'step');
+  html+='<div class="'+cls+'" id="step'+i+'"><b>Step '+(i+1)+':</b> '+name+'</div>';
+ });
+ $('steps').innerHTML=html;
+}
+function setStream(id,on){var el=$(id);if(el){if(on)el.classList.add('on');else el.classList.remove('on');}}
+function updatePlant(){
+ var t=targets(),a=live.actual;
+ var aggFrac=t.agg?Math.min(1,a.agg/t.agg):0;
+ var cemFrac=t.cement?Math.min(1,a.cement/t.cement):0;
+ var watFrac=t.water?Math.min(1,a.water/t.water):0;
+ function level(id,frac,top,height){
+  var el=$(id);if(!el)return;
+  var h=Math.max(4,height*(1-frac*0.75));
+  el.setAttribute('y',String(top+(height-h)));el.setAttribute('height',String(h));
+ }
+ level('sandLevel',aggFrac,48,66);level('stoneLevel',aggFrac,48,66);
+ level('cementLevel',cemFrac,58,112);level('waterLevel',watFrac,58,68);
+ var total=a.agg+a.cement+a.water;
+ var totalTarget=t.agg+t.cement+t.water;
+ var fillFrac=totalTarget?Math.min(1,total/totalTarget):0;
+ var drum=$('drumFill');
+ if(drum){drum.setAttribute('rx',String(20+95*fillFrac));drum.setAttribute('ry',String(8+34*fillFrac));drum.setAttribute('cy',String(330-38*fillFrac));}
+ var hop=$('hopperLevel');
+ if(hop){var hh=live.activeKey==='agg'?8+42*aggFrac:8;hop.setAttribute('height',String(hh));hop.setAttribute('y',String(124-hh));}
+ $('hopperRead').textContent=fmt(live.activeKey?a[live.activeKey]:total)+' '+(live.activeKey==='admix'?'oz':'lb');
+ $('monTotal').textContent=fmt(total)+' lb';
+ var flowing=live.running&&!live.held;
+ setStream('aggStream',flowing&&live.activeKey==='agg');
+ setStream('aggParticles',flowing&&live.activeKey==='agg');
+ setStream('cementStream',flowing&&live.activeKey==='cement');
+ setStream('waterStream',flowing&&live.activeKey==='water');
+ setStream('dischargeStream',flowing&&live.activeStep===7);
+ var belt=$('beltLine');if(belt){if(flowing&&live.activeKey==='agg')belt.classList.add('belt-running');else belt.classList.remove('belt-running');}
+ var stripes=$('drumStripes');
+ if(stripes){
+  stripes.classList.remove('drum-spin');stripes.classList.remove('drum-spin-fast');
+  if(flowing&&live.activeStep===5)stripes.classList.add('drum-spin-fast');
+  else if(total>0&&!live.held)stripes.classList.add('drum-spin');
+ }
+ if(live.activeKey){
+  $('scaleRead').textContent='SCALE '+fmt(a[live.activeKey])+' '+(live.activeKey==='admix'?'oz':'lb')+' / '+fmt(t[live.activeKey]);
+ }else if(live.complete){
+  $('scaleRead').textContent='LOAD COMPLETE - '+fmt(total)+' lb IN DRUM';
+ }else{
+  $('scaleRead').textContent='SCALE '+fmt(total)+' lb IN DRUM';
+ }
+ SEQ_IDS.forEach(function(id,i){
+  var b=$(id);if(!b)return;
+  b.classList.remove('next');b.classList.remove('done');b.classList.remove('active');
+  if(i<live.step)b.classList.add('done');
+  else if(i===live.step&&!live.complete)b.classList.add(live.running?'active':'next');
+ });
+ setLamp('lampReady',live.step===0&&!live.running);
+ setLamp('lampBatching',live.running&&!live.held);
+ setLamp('lampHold',live.held);
+ setLamp('lampDone',live.complete);
+ renderTargets();renderSteps();
+}
 function renderCalc(){
  var inp=currentInputs(), c=batchCalc(inp.mix,inp.yards,inp.sandM,inp.sandA,inp.stoneM,inp.stoneA);
  lastCalc=c; lastMix=inp.mix;
+ live.slumpTarget=parseFloat(inp.mix.slump)||8;
  var html='<table><tr><th>Ingredient</th><th>Design SSD lb</th><th>Dry lb</th><th>Scale (wet) lb</th></tr>';
  html+='<tr><td>Cement</td><td>'+fmt(c.cement)+'</td><td>-</td><td>'+fmt(c.cement)+'</td></tr>';
  html+='<tr><td>'+inp.mix.scmName+'</td><td>'+fmt(c.scm)+'</td><td>-</td><td>'+fmt(c.scm)+'</td></tr>';
  html+='<tr><td>Stone</td><td>'+fmt(c.stoneSSD)+'</td><td>'+fmt(c.stoneDry)+'</td><td>'+fmt(c.stoneWet)+'</td></tr>';
  html+='<tr><td>Sand</td><td>'+fmt(c.sandSSD)+'</td><td>'+fmt(c.sandDry)+'</td><td>'+fmt(c.sandWet)+'</td></tr>';
  html+='<tr><td>Total design water</td><td>'+fmt(c.totalWater)+'</td><td>-</td><td>-</td></tr></table>';
- html+='<p>Free water from sand: <b>'+fmt(c.sandFree)+' lb</b> &nbsp; Free water from stone: <b>'+fmt(c.stoneFree)+' lb</b></p>';
- html+='<p>Water withheld from aggregates: <b>'+fmt(c.withheld)+' lb</b> ('+fmt1(gallons(c.withheld))+' gal)</p>';
+ html+='<p>Free water: sand <b>'+fmt(c.sandFree)+' lb</b>, stone <b>'+fmt(c.stoneFree)+' lb</b>. Withheld: <b>'+fmt(c.withheld)+' lb</b>.</p>';
  html+='<p class="big">Batch water to add: '+fmt(c.batchWater)+' lb = '+fmt1(c.batchGallons)+' gallons</p>';
- html+='<p>Water-cement ratio: <b>'+c.wc.toFixed(3)+'</b> &nbsp; Target slump: '+inp.mix.slump+' &nbsp; Air: '+inp.mix.air+'%</p>';
- html+='<p>'+inp.mix.admixName+' dose: <b>'+fmt1(c.admixOz)+' oz</b> for the load</p>';
- if(c.batchWater<0){html+='<p class="bad">Aggregates carry more free water than the whole design water. That moisture reading is too high for this mix — retest moisture before batching.</p>';}
- html+='<div class="ticket"><h3>BATCH TICKET - TRAINING</h3><table>';
- html+='<tr><td>Mix</td><td>'+inp.mix.name+'</td></tr>';
- html+='<tr><td>Load</td><td>'+inp.yards+' yd</td></tr>';
- html+='<tr><td>Cement / '+inp.mix.scmName+'</td><td>'+fmt(c.cement)+' / '+fmt(c.scm)+' lb</td></tr>';
- html+='<tr><td>Stone (wet scale)</td><td>'+fmt(c.stoneWet)+' lb</td></tr>';
- html+='<tr><td>Sand (wet scale)</td><td>'+fmt(c.sandWet)+' lb</td></tr>';
- html+='<tr><td>Batch water</td><td>'+fmt(c.batchWater)+' lb ('+fmt1(c.batchGallons)+' gal)</td></tr>';
- html+='<tr><td>Admixture</td><td>'+inp.mix.admixName+' '+fmt1(c.admixOz)+' oz</td></tr>';
- html+='<tr><td>w/c</td><td>'+c.wc.toFixed(3)+'</td></tr>';
- html+='<tr><td>Total batch weight</td><td>'+fmt(c.totalWet)+' lb</td></tr>';
- html+='</table><p>Training example only - use plant approved designs.</p></div>';
+ html+='<p>w/c <b>'+c.wc.toFixed(3)+'</b> &nbsp; Target slump '+inp.mix.slump+' &nbsp; Air '+inp.mix.air+'% &nbsp; '+inp.mix.admixName+' '+fmt1(c.admixOz)+' oz</p>';
+ if(c.batchWater<0)html+='<p class="bad">Aggregates carry more free water than the whole design water. Retest moisture before batching.</p>';
  $('simOut').innerHTML=html;
  $('monMix').textContent=inp.mix.name.split(' -')[0];
  $('monLoad').textContent=inp.yards+' yd';
  $('monWater').textContent=fmt1(c.batchGallons)+' gal';
  $('monWC').textContent=c.wc.toFixed(3);
  $('monWithheld').textContent=fmt(c.withheld)+' lb';
- $('monTotal').textContent=fmt(c.totalWet)+' lb';
- renderSteps();
+ updatePlant();
 }
-function stepList(){
- if(!lastCalc)return[];
- var c=lastCalc;
- return [
-  {label:'Charge stone to aggregate scale, then belt to drum',target:c.stoneWet},
-  {label:'Charge sand to aggregate scale, then belt to drum',target:c.sandWet},
-  {label:'Weigh cement + '+lastMix.scmName+' and charge',target:c.cementitious},
-  {label:'Meter batch water in',target:c.batchWater},
-  {label:'Dispense admixture ('+lastMix.admixName+')',target:c.admixOz,unit:'oz'},
-  {label:'Mixing revolutions at charging speed, then agitate',target:70,unit:'revs'}
- ];
-}
-function renderSteps(){
- var html='';
- stepList().forEach(function(s,i){
-  html+='<div class="step" id="step'+i+'"><b>Step '+(i+1)+':</b> '+s.label+'<br>Target: '+fmt(s.target)+' '+(s.unit||'lb')+'</div>';
- });
- $('steps').innerHTML=html;
-}
-var running=false, held=false, runTimer=null, runStep=0, runElapsed=0;
-function setLamp(id,on){var el=$(id);if(!el)return;if(on){el.classList.add('on');}else{el.classList.remove('on');}}
-function setStatus(t){$('panelStatus').textContent=t;}
-function stopRunTimer(){if(runTimer){clearInterval(runTimer);runTimer=null;}}
-function resetPanel(){
- stopRunTimer(); running=false; held=false; runStep=0; runElapsed=0;
- $('scaleRead').textContent='SCALE 0 lb';
+function stopRaf(){if(live.raf&&typeof cancelAnimationFrame!=='undefined')cancelAnimationFrame(live.raf);live.raf=null;live.lastTs=0;}
+function resetLive(msg){
+ stopRaf();
+ live.step=0;live.running=false;live.held=false;live.holding=false;live.activeKey=null;live.activeStep=-1;
+ live.actual={agg:0,cement:0,water:0,admix:0};live.mixElapsed=0;live.slump=null;live.complete=false;
  $('holdBtn').textContent='HOLD';
- setLamp('lampReady',true); setLamp('lampBatching',false);
- setLamp('lampHold',false); setLamp('lampDone',false);
+ $('slumpRead').textContent='not tested';
+ var patty=$('slumpPatty');if(patty){patty.setAttribute('rx','30');patty.setAttribute('ry','7');}
+ var cone=$('slumpCone');if(cone)cone.setAttribute('opacity','1');
  setStatus('READY');
- document.querySelectorAll('.step').forEach(function(el){el.classList.remove('on');el.classList.remove('done');});
+ setFeedback(msg||'Press 1 SELECT MIX + YARDS to start the load.');
+ renderCalc();
 }
-$('runBtn').addEventListener('click',function(){
- if(running)return;
- if(!lastCalc)renderCalc();
- resetPanel();
- running=true;
- setLamp('lampReady',false); setLamp('lampBatching',true);
- setStatus('BATCHING...');
- var steps=stepList();
- runTimer=setInterval(function(){
-  if(held)return;
-  if(runStep>=steps.length){
-   stopRunTimer(); running=false;
-   $('scaleRead').textContent='LOAD BATCHED - CHECK TICKET';
-   setLamp('lampBatching',false); setLamp('lampDone',true);
-   setStatus('LOAD BATCHED - CHECK TICKET');
+function advanceStep(msg){
+ live.running=false;live.holding=false;live.activeKey=null;live.activeStep=-1;stopRaf();
+ live.step++;
+ beep(990);
+ if(live.step>=8){live.complete=true;setStatus('LOAD COMPLETE');}
+ else setStatus('NEXT: '+STEP_NAMES[live.step].toUpperCase());
+ setFeedback(msg||('Done. Next: '+STEP_NAMES[live.step]+'.'));
+ updatePlant();
+}
+function startLoop(){
+ if(live.raf)return;
+ live.lastTs=0;
+ var frame=function(ts){
+  if(!live.running){live.raf=null;return;}
+  if(!live.lastTs)live.lastTs=ts;
+  var dt=Math.min(0.1,(ts-live.lastTs)/1000);live.lastTs=ts;
+  if(!live.held)tick(dt);
+  updatePlant();
+  if(live.running)live.raf=requestAnimationFrame(frame);else live.raf=null;
+ };
+ live.raf=requestAnimationFrame(frame);
+}
+function tick(dt){
+ var step=live.activeStep,key=MAT_KEYS[step],t=targets();
+ if(key){
+  var target=t[key];
+  if(target<=0){advanceStep(key==='admix'?'No admixture on this mix. Next: Mix.':'Nothing to add. Next step.');return;}
+  var rate=live.manual?target/3.2:target/2.6;
+  live.actual[key]+=rate*dt;
+  if(!live.manual&&live.actual[key]>=target){
+   live.actual[key]=target;
+   advanceStep(STEP_NAMES[step]+' complete at target. Next: '+STEP_NAMES[step+1]+'.');
    return;
   }
-  var st=steps[runStep], el=$('step'+runStep);
-  if(el)el.classList.add('on');
-  runElapsed+=40;
-  var p=Math.max(0,Math.min(1,runElapsed/1400));
-  $('scaleRead').textContent='SCALE '+fmt(st.target*p)+' '+(st.unit||'lb');
-  if(p>=1){
-   if(el){el.classList.remove('on');el.classList.add('done');}
-   runStep++; runElapsed=-350;
+  if(live.manual&&live.actual[key]>=target*1.35){
+   live.actual[key]=target*1.35;
+   finishManual(key);
+   return;
   }
- },40);
+  return;
+ }
+ if(step===5){
+  live.mixElapsed+=dt;
+  setStatus('MIXING '+Math.min(100,Math.round(live.mixElapsed/4*100))+'%');
+  if(live.mixElapsed>=4)advanceStep('Mixing done. Next: Check slump.');
+  return;
+ }
+ if(step===6){
+  live.mixElapsed+=dt;
+  if(live.mixElapsed>=1.4){
+   var inp=currentInputs();
+   live.slump=slumpFromWater(live.slumpTarget,live.actual.water,targets().water,inp.yards);
+   var verdict=slumpVerdict(live.slump,live.slumpTarget);
+   $('slumpRead').textContent=live.slump.toFixed(1)+' in '+verdict;
+   var patty=$('slumpPatty');
+   if(patty){patty.setAttribute('rx',String(24+live.slump*5));patty.setAttribute('ry',String(5+live.slump*1.6));}
+   var cone=$('slumpCone');if(cone)cone.setAttribute('opacity','0.25');
+   advanceStep('Slump '+live.slump.toFixed(1)+' in - '+verdict+' (target '+live.slumpTarget+' in). Next: Discharge / ticket.');
+  }
+  return;
+ }
+ if(step===7){
+  live.mixElapsed+=dt;
+  if(live.mixElapsed>=1.8){printTicket();advanceStep('Ticket printed. Load complete - truck 314 ready to roll.');}
+ }
+}
+function finishManual(key){
+ var t=targets()[key],a=live.actual[key];
+ live.running=false;live.holding=false;
+ if(a<t*0.9){
+  setFeedback('Gate closed short at '+fmt(a)+' of '+fmt(t)+'. Hold the button again to top up.');
+  setStatus('SHORT - TOP UP');
+  live.activeKey=null;live.activeStep=-1;stopRaf();updatePlant();return;
+ }
+ var pct=variancePct(t,a);
+ var note=Math.abs(pct)<=2?'in tolerance':'OUT OF TOLERANCE';
+ advanceStep('Gate closed at '+fmt(a)+' ('+(pct>=0?'+':'')+pct.toFixed(1)+'%, '+note+'). Next: '+STEP_NAMES[live.step+1]+'.');
+}
+function printTicket(){
+ var inp=currentInputs(),c=lastCalc,t=targets(),a=live.actual;
+ function row(name,target,actual,unit){
+  return '<tr><td>'+name+'</td><td>'+fmt(target)+' '+unit+'</td><td>'+fmt(actual)+' '+unit+'</td><td>'+variancePct(target,actual).toFixed(1)+'%</td></tr>';
+ }
+ var html='<div class="ticket"><h3>BATCH TICKET - TRAINING</h3><table>';
+ html+='<tr><td>Mix</td><td colspan="3">'+inp.mix.name+'</td></tr>';
+ html+='<tr><td>Load / Truck</td><td colspan="3">'+inp.yards+' yd / 314</td></tr>';
+ html+='<tr><th>Material</th><th>Target</th><th>Actual</th><th>Var</th></tr>';
+ html+=row('Aggregates wet',t.agg,a.agg,'lb');
+ html+=row('Cement + '+inp.mix.scmName,t.cement,a.cement,'lb');
+ html+=row('Batch water',t.water,a.water,'lb');
+ html+=row('Admixture',t.admix,a.admix,'oz');
+ html+='<tr><td>Water withheld (moisture)</td><td colspan="3">'+fmt(c.withheld)+' lb</td></tr>';
+ html+='<tr><td>w/c design</td><td colspan="3">'+c.wc.toFixed(3)+'</td></tr>';
+ html+='<tr><td>Slump</td><td colspan="3">'+(live.slump===null?'not tested':live.slump.toFixed(1)+' in - '+slumpVerdict(live.slump,live.slumpTarget))+'</td></tr>';
+ html+='</table><p>Training example only - use plant approved designs.</p></div>';
+ $('simOut').innerHTML=html;
+}
+function wrongPress(step){
+ beep(220);
+ setFeedback(stepFeedback(step,live.step));
+ setStatus('OUT OF ORDER');
+}
+function beginStep(step){
+ if(step===0){
+  renderCalc();
+  if(lastCalc.batchWater<0){setFeedback('Moisture too high for this mix - retest before batching.');return;}
+  live.step=1;beep(880);
+  setStatus('NEXT: CHARGE AGGREGATES');
+  setFeedback('Mix figured. Moisture-corrected targets are on the monitor. Press 2 CHARGE AGGREGATES.');
+  updatePlant();return;
+ }
+ live.running=true;live.activeStep=step;live.activeKey=MAT_KEYS[step]||null;live.mixElapsed=0;
+ setStatus(STEP_NAMES[step].toUpperCase()+'...');
+ setFeedback(live.manual&&live.activeKey?'Gate open - release near target '+fmt(targets()[live.activeKey])+'. Watch the scale.':STEP_NAMES[step]+' running. Watch the plant.');
+ beep(660);
+ startLoop();updatePlant();
+}
+SEQ_IDS.forEach(function(id,step){
+ var b=$(id);
+ b.addEventListener('click',function(){
+  if(live.manual&&MAT_KEYS[step])return;
+  if(live.running)return;
+  if(!canPressStep(step,live.step)){wrongPress(step);return;}
+  beginStep(step);
+ });
+ b.addEventListener('pointerdown',function(ev){
+  if(!live.manual||!MAT_KEYS[step])return;
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  if(!canPressStep(step,live.step)){wrongPress(step);return;}
+  if(live.running)return;
+  live.holding=true;beginStep(step);
+ });
+ function release(){
+  if(!live.manual||!MAT_KEYS[step]||!live.holding)return;
+  finishManual(MAT_KEYS[step]);
+ }
+ b.addEventListener('pointerup',release);
+ b.addEventListener('pointerleave',release);
+ b.addEventListener('pointercancel',release);
 });
 $('holdBtn').addEventListener('click',function(){
- if(!running){setStatus('NOTHING RUNNING TO HOLD');return;}
- held=!held;
- setLamp('lampHold',held);
- $('holdBtn').textContent=held?'RESUME':'HOLD';
- setStatus(held?'ON HOLD':'BATCHING...');
+ if(!live.running&&!live.held){setFeedback('Nothing running to hold.');return;}
+ live.held=!live.held;
+ $('holdBtn').textContent=live.held?'RESUME':'HOLD';
+ setStatus(live.held?'ON HOLD - plant stopped':'RUNNING');
+ setFeedback(live.held?'Hold: conveyor, gates, drum and timers paused.':'Resumed.');
+ beep(live.held?330:770);
+ updatePlant();
 });
-$('resetBtn').addEventListener('click',function(){
- resetPanel();
- if(lastCalc)renderSteps();
+$('resetBtn').addEventListener('click',function(){resetLive('Emptied and reset. Press 1 SELECT MIX + YARDS.');});
+function setMode(manual){
+ if(live.running){setFeedback('Finish or reset this step before switching mode.');return;}
+ live.manual=manual;
+ $('autoBtn').classList.remove('sel');$('manualBtn').classList.remove('sel');
+ $(manual?'manualBtn':'autoBtn').classList.add('sel');
+ setFeedback(manual?'Manual mode: hold material buttons, release near target.':'Auto mode: press each lit button in order.');
+}
+$('autoBtn').addEventListener('click',function(){setMode(false);});
+$('manualBtn').addEventListener('click',function(){setMode(true);});
+$('muteBtn').addEventListener('click',function(){
+ live.muted=!live.muted;
+ $('muteBtn').textContent=live.muted?'SOUND OFF':'SOUND ON';
 });
 function bumpYards(delta){
  var v=parseFloat($('yards').value)||1;
  v=Math.min(10,Math.max(1,Math.round((v+delta)*2)/2));
  $('yards').value=v;
- renderCalc();
+ resetLive('Load size changed. Press 1 SELECT MIX + YARDS.');
 }
 $('yardMinus').addEventListener('click',function(){bumpYards(-0.5);});
 $('yardPlus').addEventListener('click',function(){bumpYards(0.5);});
@@ -436,11 +746,10 @@ async function enterControlRoom(){
 document.querySelectorAll('.crBtn').forEach(function(b){
  b.addEventListener('click',enterControlRoom);
 });
-$('calcBtn').addEventListener('click',renderCalc);
 ['mix','yards','sandM','sandA','stoneM','stoneA'].forEach(function(id){
- $(id).addEventListener('change',renderCalc);
+ $(id).addEventListener('change',function(){resetLive('Inputs changed. Press 1 SELECT MIX + YARDS.');});
 });
-renderCalc();
+resetLive();
 
 /* Practice scenarios */
 var score=0,answered=0,qIndex=0,locked=false;
