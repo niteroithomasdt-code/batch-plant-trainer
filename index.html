@@ -119,6 +119,17 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 .drum-spin-fast{animation:drumspin .38s linear infinite}
 @keyframes drumspin{to{transform:rotate(360deg)}}
 .wheel{fill:#111;stroke:#666;stroke-width:4}
+.truck-silver{fill:url(#cabGrad);stroke:#111;stroke-width:3;stroke-linejoin:round}
+.truck-dark{fill:#15181c;stroke:#050607;stroke-width:2;stroke-linejoin:round}
+.truck-chrome{fill:url(#chromeGrad);stroke:#111;stroke-width:2}
+.truck-glass{fill:#17384a;stroke:#0b1116;stroke-width:3;stroke-linejoin:round}
+.truck-orange{fill:#ff6a00}
+.truck-letter{font-family:Arial Black,Arial,sans-serif;font-weight:900;fill:#ff6a00;letter-spacing:.5px}
+.truck-number{font-family:Arial Black,Arial,sans-serif;font-weight:900;fill:#111}
+.truck-small{font-family:Arial,sans-serif;font-weight:800;fill:#ff6a00}
+.mud{fill:#6b4423;opacity:.82}
+.tire{fill:#101214;stroke:#2b2f33;stroke-width:5;stroke-dasharray:5 4}
+.rim{fill:url(#chromeGrad);stroke:#111;stroke-width:2}
 .cone-body{fill:#ff7a00;stroke:#111;stroke-width:2}
 .slump-patty{fill:#9aa5af;stroke:#555;stroke-width:2;transition:all .8s ease}
 .target-table td,.target-table th{font-size:14px;padding:7px 5px}
@@ -223,14 +234,72 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 <line id="dischargeStream" class="stream stream-discharge" x1="312" y1="142" x2="392" y2="238"/>
 <rect x="18" y="338" width="604" height="8" fill="#39414a"/>
 <g id="truck">
-<path class="truck-body" d="M72 282 H150 L176 252 H222 V330 H72 Z"/><rect class="truck-accent" x="72" y="306" width="150" height="16"/>
-<rect x="188" y="262" width="26" height="28" fill="#9fd8ff" stroke="#111" stroke-width="2"/>
-<ellipse class="drum-body" cx="405" cy="292" rx="132" ry="54"/>
+<defs>
+<linearGradient id="cabGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#eef1f3"/><stop offset="1" stop-color="#aeb8bf"/></linearGradient>
+<linearGradient id="drumGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#e7edf1"/><stop offset=".78" stop-color="#b8c2ca"/><stop offset="1" stop-color="#8f9aa3"/></linearGradient>
+<linearGradient id="chromeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#aebbc5"/><stop offset=".58" stop-color="#f7fbff"/><stop offset="1" stop-color="#778591"/></linearGradient>
+<clipPath id="drumClip"><ellipse cx="405" cy="292" rx="132" ry="54"/></clipPath>
+</defs>
+<!-- mud thrown up around the wheels and along the ground -->
+<g class="mud"><circle cx="72" cy="334" r="4"/><circle cx="88" cy="326" r="3"/><circle cx="145" cy="334" r="5"/><circle cx="162" cy="328" r="3"/><circle cx="402" cy="335" r="4"/><circle cx="466" cy="334" r="5"/><circle cx="526" cy="335" r="4"/><circle cx="542" cy="327" r="3"/><ellipse cx="112" cy="340" rx="48" ry="5"/><ellipse cx="464" cy="340" rx="72" ry="5"/></g>
+<!-- frame and rear drum supports -->
+<path d="M58 322 H536" stroke="#15181c" stroke-width="10" stroke-linecap="round"/>
+<path d="M292 322 L338 282 M500 322 L462 282" stroke="#39414a" stroke-width="10" stroke-linecap="round"/>
+<!-- drum: same center, fill and spinning stripes as before -->
+<ellipse cx="405" cy="292" rx="132" ry="54" fill="url(#drumGrad)" stroke="#111" stroke-width="3"/>
+<g clip-path="url(#drumClip)">
 <ellipse id="drumFill" class="drum-fill" cx="405" cy="318" rx="20" ry="8"/>
-<g id="drumStripes" class="drum-stripes"><path d="M310 258 Q405 292 500 326" fill="none" stroke="#ff7a00" stroke-width="13"/><path d="M310 326 Q405 292 500 258" fill="none" stroke="#39414a" stroke-width="9"/></g>
-<text x="372" y="284" font-size="34" font-weight="bold" fill="#111">314</text>
-<text x="330" y="310" font-size="17" font-weight="bold" fill="#111">MUD MONEY</text>
-<circle class="wheel" cx="118" cy="334" r="20"/><circle class="wheel" cx="292" cy="334" r="20"/><circle class="wheel" cx="478" cy="334" r="20"/>
+<g id="drumStripes" class="drum-stripes"><path d="M310 258 Q405 292 500 326" fill="none" stroke="#ff6a00" stroke-width="11" opacity=".72"/><path d="M310 326 Q405 292 500 258" fill="none" stroke="#39414a" stroke-width="8" opacity=".62"/></g>
+<path d="M292 250 Q405 228 518 250" fill="none" stroke="#ffffff" stroke-width="7" opacity=".55"/>
+<g class="mud"><circle cx="318" cy="326" r="3"/><circle cx="344" cy="332" r="4"/><circle cx="486" cy="330" r="3"/><circle cx="508" cy="322" r="4"/></g>
+</g>
+<ellipse cx="405" cy="292" rx="132" ry="54" fill="none" stroke="#111" stroke-width="3"/>
+<path d="M286 262 Q274 292 286 322 M524 262 Q536 292 524 322" fill="none" stroke="#778591" stroke-width="4"/>
+<text class="truck-letter" x="326" y="286" font-size="31" transform="rotate(-7 326 286)">LAUREN</text>
+<text class="truck-small" x="348" y="304" font-size="13" letter-spacing="3" transform="rotate(-7 348 304)">CONCRETE</text>
+<text class="truck-number" x="358" y="334" font-size="28">314</text>
+<text x="354" y="260" font-size="13" font-weight="900" fill="#39414a" letter-spacing="2" transform="rotate(-7 354 260)">MUD MONEY</text>
+<!-- tall chrome exhaust stack behind the cab -->
+<path d="M244 326 V190 Q244 176 258 172 L266 174 Q256 184 256 198 V326 Z" class="truck-chrome"/>
+<path d="M244 222 H256 M244 244 H256 M244 266 H256 M244 288 H256" stroke="#39414a" stroke-width="3"/>
+<circle cx="250" cy="233" r="2" fill="#39414a"/><circle cx="250" cy="255" r="2" fill="#39414a"/><circle cx="250" cy="277" r="2" fill="#39414a"/>
+<!-- hood and cab, white/silver like the hoodie -->
+<path class="truck-silver" d="M54 326 V282 Q54 270 68 268 L132 262 L150 230 Q154 220 166 220 H226 Q238 220 240 232 V326 Z"/>
+<path d="M54 300 H146" stroke="#9aa5af" stroke-width="3"/>
+<!-- orange flame decal on the hood -->
+<path class="truck-orange" d="M66 286 Q92 272 108 284 Q96 276 124 266 Q112 282 142 278 Q118 292 96 290 Q112 298 88 296 Q72 294 66 286 Z"/>
+<path fill="#ffb000" d="M78 287 Q98 279 112 286 Q96 283 84 291 Q94 292 78 287 Z"/>
+<!-- side glass, door and door lettering -->
+<path class="truck-glass" d="M158 232 H228 V264 H146 Z"/>
+<path d="M188 232 V264" stroke="#dfe5ea" stroke-width="3"/>
+<path d="M152 230 H234 V322 H152 Z" fill="none" stroke="#778591" stroke-width="3"/>
+<text class="truck-letter" x="158" y="292" font-size="17">LAUREN</text>
+<text class="truck-small" x="168" y="306" font-size="9" letter-spacing="2">CONCRETE</text>
+<rect x="220" y="270" width="12" height="5" rx="2" fill="#15181c"/>
+<circle cx="142" cy="292" r="5" fill="#ff6a00" stroke="#111" stroke-width="2"/>
+<!-- row of round roof lights -->
+<g><rect x="150" y="211" width="88" height="8" rx="4" class="truck-dark"/>
+<circle cx="160" cy="207" r="9" class="truck-chrome"/><circle cx="179" cy="205" r="10" class="truck-chrome"/><circle cx="199" cy="205" r="10" class="truck-chrome"/><circle cx="219" cy="205" r="10" class="truck-chrome"/><circle cx="236" cy="208" r="8" class="truck-chrome"/>
+<circle cx="160" cy="207" r="4" fill="#fff7c2"/><circle cx="179" cy="205" r="5" fill="#fff7c2"/><circle cx="199" cy="205" r="5" fill="#fff7c2"/><circle cx="219" cy="205" r="5" fill="#fff7c2"/><circle cx="236" cy="208" r="4" fill="#fff7c2"/></g>
+<!-- mirror, headlight, black brush guard and bumper -->
+<path d="M150 240 L136 248" stroke="#111" stroke-width="4"/><rect x="126" y="238" width="12" height="28" rx="3" class="truck-chrome"/>
+<rect x="56" y="282" width="24" height="15" rx="3" fill="#dff4ff" stroke="#111" stroke-width="2"/><rect x="56" y="282" width="7" height="15" fill="#ff8a00"/>
+<path d="M42 326 V282 Q42 270 56 270 H76 V326 M42 298 H76 M58 270 V326" fill="none" stroke="#0b0d0f" stroke-width="8" stroke-linejoin="round"/>
+<rect x="36" y="318" width="58" height="18" rx="4" class="truck-dark"/><rect x="48" y="323" width="28" height="7" fill="#dff4ff"/>
+<!-- side tank and step, both carrying 314 -->
+<rect x="238" y="300" width="82" height="30" rx="15" class="truck-silver"/>
+<path d="M262 300 V330 M296 300 V330" stroke="#778591" stroke-width="3"/>
+<text class="truck-number" x="252" y="323" font-size="21">314</text>
+<rect x="166" y="322" width="66" height="18" rx="3" fill="#eef1f3" stroke="#111" stroke-width="2"/>
+<text class="truck-number" x="180" y="337" font-size="17">314</text>
+<!-- black mud flaps with orange LAUREN -->
+<g><rect x="136" y="306" width="34" height="36" rx="3" class="truck-dark"/><text class="truck-small" x="140" y="326" font-size="8">LAUREN</text>
+<rect x="514" y="304" width="36" height="38" rx="3" class="truck-dark"/><text class="truck-small" x="518" y="325" font-size="8">LAUREN</text></g>
+<!-- chrome wheels: steer plus rear tandem -->
+<g><circle class="tire" cx="112" cy="326" r="23"/><circle class="rim" cx="112" cy="326" r="14"/><circle cx="112" cy="326" r="5" fill="#39414a"/><circle cx="104" cy="319" r="2" fill="#39414a"/><circle cx="120" cy="319" r="2" fill="#39414a"/><circle cx="104" cy="333" r="2" fill="#39414a"/><circle cx="120" cy="333" r="2" fill="#39414a"/></g>
+<g><circle class="tire" cx="438" cy="326" r="23"/><circle class="rim" cx="438" cy="326" r="14"/><circle cx="438" cy="326" r="5" fill="#39414a"/><circle cx="430" cy="319" r="2" fill="#39414a"/><circle cx="446" cy="319" r="2" fill="#39414a"/><circle cx="430" cy="333" r="2" fill="#39414a"/><circle cx="446" cy="333" r="2" fill="#39414a"/></g>
+<g><circle class="tire" cx="492" cy="326" r="23"/><circle class="rim" cx="492" cy="326" r="14"/><circle cx="492" cy="326" r="5" fill="#39414a"/><circle cx="484" cy="319" r="2" fill="#39414a"/><circle cx="500" cy="319" r="2" fill="#39414a"/><circle cx="484" cy="333" r="2" fill="#39414a"/><circle cx="500" cy="333" r="2" fill="#39414a"/></g>
+<g class="mud"><circle cx="94" cy="338" r="3"/><circle cx="132" cy="336" r="4"/><circle cx="420" cy="338" r="3"/><circle cx="512" cy="337" r="4"/></g>
 </g>
 <g id="slumpTest"><text class="plant-label" x="548" y="226">SLUMP</text><path id="slumpCone" class="cone-body" d="M574 238 H602 L612 282 H564 Z"/><ellipse id="slumpPatty" class="slump-patty" cx="588" cy="292" rx="30" ry="7"/><text id="slumpRead" class="plant-small" x="548" y="318">not tested</text></g>
 </svg>
