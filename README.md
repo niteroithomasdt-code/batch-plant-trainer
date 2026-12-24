@@ -60,9 +60,13 @@ No accounts, no payments, no build step, no external dependencies.
 ## Deploy (when ready)
 
 Same pattern as Mixer Truck Mechanic: its own GitHub repo `batch-plant-trainer`,
-upload `index.html`, `server.js`, `package.json`, `README.md`, then either
-GitHub Pages (free, serves `index.html`) or Railway (`node server.js`, no volume,
-no env vars needed).
+upload `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`,
+`icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `server.js`,
+`package.json`, `README.md`, then either GitHub Pages (free, serves the files
+as-is) or Railway (`node server.js`, no volume, no env vars needed).
+HTTPS is required for install/offline (GitHub Pages and Railway both provide it).
+When `index.html` changes, bump `CACHE_VERSION` in `sw.js` so installed
+phones pick up the new build.
 
 ## Driver module
 
@@ -81,15 +85,23 @@ for notch/home bar, 48px+ tap targets, 16px+ inputs so iOS does not zoom,
 audio unlock on first tap, graceful rotate prompt where orientation lock is
 not available (iOS Safari), and dynamic viewport height handling.
 
-**Android (Chrome):** open the app link, tap the ⋮ menu, tap
-**Add to Home screen** (or **Install app** if shown), confirm. The trainer
-opens full-screen from the home-screen icon.
+It is a standalone installable app (PWA): web app manifest, home-screen
+icons, and a service worker that caches the whole app shell, so once
+installed/loaded it opens full-screen and works **offline** (the external
+crash/rollover links still need internet).
 
-**iPhone / iPad (Safari):** open the app link in Safari, tap the **Share**
-button, tap **Add to Home Screen**, tap **Add**. The trainer opens
-full-screen from the home-screen icon. Turn the device sideways for the
-landscape control room; iOS does not allow web apps to lock orientation, so
-the app prompts instead of forcing rotation.
+**Android (Chrome):** open the app link and tap the orange
+**INSTALL APP ON THIS PHONE** button when it appears, then confirm
+**Install**. Or tap the ⋮ menu, then **Install app** / **Add to Home
+screen**. The BatchTrainer icon lands on the home screen and opens
+full-screen in landscape.
 
-No app store, no account. An internet connection is needed to load the page
-unless the host/browser has it cached.
+**iPhone / iPad (Safari):** open the app link in Safari and tap the orange
+**INSTALL APP ON THIS PHONE** button for the steps, or do it directly: tap
+the **Share** button, tap **Add to Home Screen**, tap **Add**. The
+BatchTrainer icon lands on the home screen and opens full-screen. Turn the
+device sideways for the landscape control room; iOS does not allow web apps
+to lock orientation, so the app prompts instead of forcing rotation.
+
+No app store, no account. First load needs internet; after that the service
+worker serves the app offline and updates itself when a new build is online.

@@ -7,8 +7,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Batch Trainer">
+<meta name="apple-mobile-web-app-title" content="BatchTrainer">
+<meta name="description" content="Learn how a concrete load gets batched: live-load simulator, QC lab, driver inspections and handling. Training examples only.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>Batch Plant Trainer</title>
+<style>
+#installBtn{display:none;margin:12px auto 0;background:#ff7a00;color:#111;font-size:19px;padding:14px 26px;border-radius:12px;min-height:54px}
+#installModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;padding:20px}
+#installModal.show{display:flex;align-items:center;justify-content:center}
+#installCard{background:#23282e;border:3px solid #ff7a00;border-radius:16px;max-width:520px;width:100%;padding:24px;color:#f2f2f2}
+#installCard h2{color:#ffb000;margin:0 0 12px}
+#installCard li{font-size:18px;line-height:1.55;margin:8px 0}
+#installClose{width:100%;margin-top:14px;background:#ff7a00;color:#111}
+</style>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#171a1d;color:#f2f2f2}
@@ -268,7 +281,19 @@ input[type=range]{-webkit-appearance:auto;appearance:auto;min-height:48px}
 <header>
 <h1>Batch Plant Trainer</h1>
 <div class="sub">Learn how a load gets batched — from the plant side of the drum.</div>
+<button id="installBtn" type="button">INSTALL APP ON THIS PHONE</button>
 </header>
+<div id="installModal" role="dialog" aria-modal="true" aria-label="Install instructions">
+<div id="installCard">
+<h2>Put BatchTrainer on your home screen</h2>
+<ol>
+<li>Tap the <b>Share</b> button in Safari (square with an arrow pointing up).</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+<li>Tap <b>Add</b>. The BatchTrainer icon lands on your home screen and opens full-screen like an app, even offline.</li>
+</ol>
+<button id="installClose" type="button">GOT IT</button>
+</div>
+</div>
 <div class="warn">TRAINING EXAMPLES ONLY — not for production. On a real plant, always use that plant's approved mix designs and procedures.</div>
 <nav>
 <button data-tab="lessons" class="active">1. Lessons</button>
@@ -2145,6 +2170,51 @@ wireScenarios('handlingQuiz',HANDLING);
 newPreTrip();
 updateDriverScore();
 window.DriverTrainer={newPreTrip:newPreTrip,finishPreTrip:finishPreTrip,getPreTrip:function(){return pre;},answerScenario:answerScenario,MID:MID,POST:POST,HANDLING:HANDLING,DEFECTS:DEFECTS,PRE_GROUPS:PRE_GROUPS,getScore:function(){return {score:driverScore,answered:driverAnswered};}};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var deferredPrompt=null;
+var btn=document.getElementById('installBtn');
+var modal=document.getElementById('installModal');
+var closeBtn=document.getElementById('installClose');
+function isStandalone(){
+ return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+}
+function isIOS(){
+ var ua=window.navigator.userAgent||'';
+ return /iphone|ipad|ipod/i.test(ua)||(window.navigator.platform==='MacIntel'&&window.navigator.maxTouchPoints>1);
+}
+function showBtn(){if(btn&&!isStandalone())btn.style.display='block';}
+function hideBtn(){if(btn)btn.style.display='none';}
+window.addEventListener('beforeinstallprompt',function(ev){
+ ev.preventDefault();
+ deferredPrompt=ev;
+ showBtn();
+});
+window.addEventListener('appinstalled',function(){deferredPrompt=null;hideBtn();});
+if(isIOS())showBtn();
+if(btn)btn.addEventListener('click',function(){
+ if(deferredPrompt){
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(choice){
+   if(choice&&choice.outcome==='accepted')hideBtn();
+   deferredPrompt=null;
+  });
+ }else if(modal){
+  modal.classList.add('show');
+ }
+});
+if(closeBtn)closeBtn.addEventListener('click',function(){modal.classList.remove('show');});
+if(modal)modal.addEventListener('click',function(ev){if(ev.target===modal)modal.classList.remove('show');});
+if(isStandalone())hideBtn();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ window.addEventListener('load',function(){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+ });
+}
+window.BatchTrainerInstall={isStandalone:isStandalone,isIOS:isIOS,hasPrompt:function(){return !!deferredPrompt;}};
 })();
 </script>
 </body>
