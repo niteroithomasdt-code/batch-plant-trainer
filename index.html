@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171a1d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Batch Trainer">
 <title>Batch Plant Trainer</title>
 <style>
 *{box-sizing:border-box}
@@ -203,6 +208,60 @@ input[type=range]{accent-color:#ff7a00;min-height:54px}
 .ref-jump{width:100%;margin-top:10px}
 @media(max-width:700px){.glossary-list{columns:1}.ref-table{min-width:500px}}
 @media(orientation:landscape) and (min-width:640px){.def-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Driver module */
+.driver-card{background:#23282e;border:1px solid #454e58;border-left:8px solid #ff3b30;border-radius:12px;padding:16px;margin:14px 0}
+.driver-card h2{color:#ffb000;margin:0 0 10px}
+.driver-card h3{color:#ffd27a}
+.driver-card p,.driver-card li{font-size:17px;line-height:1.5}
+.driver-score{position:sticky;top:0;z-index:5;background:#111417;border:2px solid #ffb000;border-radius:12px;padding:12px;font-size:20px;font-weight:bold;color:#7dff8a;text-align:center}
+.driver-jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.driver-jump button{flex:1 1 150px}
+.inspect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.inspect-group{background:#111417;border:2px solid #454e58;border-radius:12px;padding:12px}
+.inspect-group h3{margin:0 0 8px;color:#ffb000}
+.inspect-item{display:block;width:100%;text-align:left;margin:7px 0;background:#2e353d;min-height:58px;font-size:16px;line-height:1.3}
+.inspect-item small{display:block;color:#cfd6dd;font-weight:normal;margin-top:3px}
+.inspect-item.ok{background:#14532d}
+.inspect-item.defect{background:#7f1d1d;border:2px solid #ff7b72}
+.inspect-item.resolved{background:#5b4300;border:2px solid #ffb000}
+.defect-panel{display:none;background:#2b1111;border:3px solid #ff3b30;border-radius:12px;padding:14px;margin:12px 0}
+.defect-panel.show{display:block}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.action-grid button{min-height:64px}
+.driver-feedback{min-height:58px;background:#111417;border:2px solid #ffb000;border-radius:10px;padding:12px;font-size:17px;font-weight:bold;color:#ffe2a8;margin:12px 0;line-height:1.45}
+.scenario{background:#111417;border:2px solid #454e58;border-radius:12px;padding:14px;margin:12px 0}
+.scenario h3{margin-top:0}
+.scenario .choice{min-height:58px}
+.scenario-feedback{min-height:24px;line-height:1.45;font-size:16px}
+.handle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.handle-visual{width:100%;height:auto;display:block;background:#0b0e0b;border:2px solid #2c3a2c;border-radius:10px}
+.handle-visual text{fill:#f2f2f2;font-family:Arial;font-weight:bold}
+.crash-link{display:block;background:#111417;border:2px solid #454e58;border-left:8px solid #ff7a00;border-radius:12px;padding:14px;margin:10px 0;color:#f2f2f2;text-decoration:none}
+.crash-link b{color:#ffb000;font-size:19px}
+.crash-link span{display:block;margin-top:5px;line-height:1.45;color:#e7ebef}
+.crash-link:hover,.crash-link:focus{border-color:#ffb000}
+@media(orientation:landscape) and (min-width:640px){.inspect-grid{grid-template-columns:repeat(3,1fr)}.handle-grid{grid-template-columns:1fr 1fr}}
+
+/* Android + Apple friendly */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:calc(18px + env(safe-area-inset-top))}
+main{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+button,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,176,0,.35)}
+button{min-height:48px}
+nav button{min-height:48px}
+input,select,textarea{font-size:16px}
+select,input{-webkit-appearance:none;appearance:none}
+input[type=range]{-webkit-appearance:auto;appearance:auto;min-height:48px}
+@media(orientation:landscape) and (min-width:640px){
+ header{padding-top:calc(6px + env(safe-area-inset-top))}
+ nav button{min-height:48px}
+ main{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+ .monitor,.panel,.qc-card{max-height:calc(100vh - 165px);max-height:calc(100dvh - 165px);-webkit-overflow-scrolling:touch}
+}
+@media(hover:none){button:active,a:active{transform:scale(.98)}}
 </style>
 </head>
 <body>
@@ -217,6 +276,7 @@ input[type=range]{accent-color:#ff7a00;min-height:54px}
 <button data-tab="qc">3. QC Lab</button>
 <button data-tab="quiz">4. Practice</button>
 <button data-tab="ref">5. Reference</button>
+<button data-tab="driver">6. Driver</button>
 </nav>
 <main>
 
@@ -729,6 +789,158 @@ Yield check: actual unit weight vs design unit weight tells you if the load made
 <li><b>Rejected load</b> — load refused because it fails spec or procedure, such as slump over maximum, w/c over design, wrong mix, excessive time / temperature, or contamination. Rejection is recorded; the load is not quietly fixed by watering it down.</li>
 </ul></div>
 </section>
+
+<section id="driver">
+<div class="driver-card">
+<h2>Driver module — inspect it, handle it, bring it home</h2>
+<p>A mixer is not a regular truck. The load is heavy, high, wet, and moving. This module trains the full driver job: pre-trip, mid-trip, post-trip, correct turning and handling, and what real rollover and crash resources teach.</p>
+<p><b>Training only.</b> Your company inspection form, truck manual, dispatch rules, and state and federal law govern the real truck. If a defect makes the truck unsafe, do not dispatch it.</p>
+<div class="driver-score" id="driverScore">Driver score: 0 / 0</div>
+<div class="driver-jump">
+<button type="button" data-driver-jump="preTripCard">PRE-TRIP</button>
+<button type="button" data-driver-jump="midTripCard">MID-TRIP</button>
+<button type="button" data-driver-jump="postTripCard">POST-TRIP</button>
+<button type="button" data-driver-jump="handlingCard">HANDLING</button>
+<button type="button" data-driver-jump="crashCard">CRASH LINKS</button>
+</div>
+</div>
+
+<div class="driver-card" id="preTripCard">
+<h2>1. Pre-trip inspection — interactive walkaround</h2>
+<p>Work in the same order every time so nothing gets skipped: <b>engine compartment, cab, front, driver side, rear and drum, passenger side, brakes and air, paperwork</b>. Tap every item as you inspect it. Each run plants <b>4 defects</b>. When you find one, choose the correct action:</p>
+<ul>
+<li><b>Fix now</b> — driver-level correction before dispatch, such as filling water or securing equipment, then recheck.</li>
+<li><b>Report — do not dispatch</b> — safety defect for the shop. Park it, tag/report it, and do not take the load.</li>
+<li><b>Monitor</b> — minor condition that is safe today, written up and watched.</li>
+</ul>
+<div class="driver-feedback" id="preTripStatus">New walkaround ready. Start at the engine compartment and tap each item.</div>
+<div class="inspect-grid" id="preTripGrid"></div>
+<div class="defect-panel" id="defectPanel">
+<h3 id="defectTitle">Defect found</h3>
+<p id="defectText"></p>
+<div class="action-grid">
+<button type="button" data-defect-action="fix">FIX NOW</button>
+<button type="button" data-defect-action="stop">REPORT — DO NOT DISPATCH</button>
+<button type="button" data-defect-action="monitor">MONITOR / WRITE UP</button>
+</div>
+</div>
+<div class="qc-btns">
+<button type="button" class="primary" id="finishPreTrip">FINISH PRE-TRIP</button>
+<button type="button" id="newPreTrip">NEW WALKAROUND</button>
+</div>
+<div class="driver-feedback" id="preTripResult">Score comes from finding all 4 defects and choosing the right action for each.</div>
+</div>
+
+<div class="driver-card" id="midTripCard">
+<h2>2. Mid-trip checks — catch it while it is still small</h2>
+<div class="grid">
+<div class="def-box"><h3>Rolling checks</h3><ul>
+<li>Gauges: air pressure, oil, coolant, voltage, fuel and DEF.</li>
+<li>Drum turning the right direction and speed; listen for roller, gearbox, and hydraulic noise.</li>
+<li>Mirrors, lane position, following distance, and escape route.</li>
+<li>Load clock: batch time, travel time, slump loss, and customer delay.</li>
+<li>Chute secured, hopper clear, no concrete spilling, no dragging equipment.</li>
+</ul></div>
+<div class="def-box"><h3>At every stop</h3><ul>
+<li>Walk the tires and wheels; look for heat, cuts, low tires, loose or missing lugs.</li>
+<li>Look under the truck for air, oil, coolant, hydraulic, and water leaks.</li>
+<li>Check drum rollers, chute pins and locks, mud flaps, lights, and water tank level.</li>
+<li>Feel for load shift, unusual lean, or a truck that no longer sits level.</li>
+<li>Call dispatch early. A small problem reported early is cheaper than a load lost late.</li>
+</ul></div>
+</div>
+<div id="midQuiz"></div>
+</div>
+
+<div class="driver-card" id="postTripCard">
+<h2>3. Post-trip — clean it, park it, report it</h2>
+<ul>
+<li><b>Washout only where allowed.</b> Follow plant and jobsite environmental rules. Never wash concrete into a street, ditch, drain, or waterway.</li>
+<li><b>Drum:</b> rinse and inspect as directed, leave it in the position your plant requires, and report buildup early. Hardened concrete left in the drum becomes chipping work and can damage fins and balance.</li>
+<li><b>Chute and hopper:</b> wash, inspect pins, locks, hinges, and extensions, then secure everything for travel or parking.</li>
+<li><b>Truck:</b> fuel and DEF, tires and wheels, lights, leaks, brakes and air, suspension, frame, mud flaps, water tank, and cab housekeeping. Secure loose items so they cannot become flying debris in a rollover.</li>
+<li><b>DVIR:</b> write every defect plainly — what it is, where it is, and whether it affects safe operation. A defect nobody writes down is a defect the next driver inherits.</li>
+<li><b>Park and secure:</b> level ground where possible, parking brake set, wheels chocked where required, drum and equipment left per plant procedure, keys and paperwork handled per company rule.</li>
+</ul>
+<div id="postQuiz"></div>
+</div>
+
+<div class="driver-card" id="handlingCard">
+<h2>4. Handling a mixer — turns, braking, and the high moving load</h2>
+<div class="handle-grid">
+<div class="def-box">
+<svg class="handle-visual" viewBox="0 0 520 330" role="img" aria-label="Mixer truck taking a wide slow curve">
+<path d="M35 285 C150 285 190 235 255 165 C320 95 400 60 500 55" fill="none" stroke="#59636e" stroke-width="72"/>
+<path d="M35 285 C150 285 190 235 255 165 C320 95 400 60 500 55" fill="none" stroke="#ffd27a" stroke-width="5" stroke-dasharray="18 14"/>
+<g transform="translate(215 155) rotate(-38)">
+<rect x="-78" y="-24" width="118" height="48" rx="24" fill="#dfe5ea" stroke="#111" stroke-width="4"/>
+<rect x="42" y="-27" width="58" height="54" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="4"/>
+<rect x="76" y="-18" width="18" height="36" fill="#17384a"/>
+<circle cx="-48" cy="31" r="15" fill="#111"/><circle cx="-16" cy="31" r="15" fill="#111"/><circle cx="68" cy="31" r="15" fill="#111"/>
+<text x="-58" y="7" font-size="24">314</text>
+</g>
+<text x="28" y="38" font-size="24">SLOW BEFORE THE CURVE</text>
+<text x="28" y="68" font-size="18">Wide, smooth arc. No hard brake or sharp steer in the turn.</text>
+</svg>
+<h3>Correct turns</h3>
+<ul>
+<li>Slow <b>before</b> the curve, ramp, intersection, or jobsite turn — not after the truck starts leaning.</li>
+<li>Advisory speed signs are not mixer speeds. Loaded, take curves and ramps well under the posted advisory.</li>
+<li>Use a wide, smooth arc. Watch off-tracking: rear wheels cut inside the front path. Watch tail swing at the rear.</li>
+<li>Do not swing left before a right turn in a way that invites a car into the gap. Keep the rear close enough to protect the space while clearing the curb.</li>
+<li>If the truck feels light or starts to lift, ease off, straighten smoothly as space allows, regain control, then brake. Do not jerk the wheel back.</li>
+</ul>
+</div>
+<div class="def-box">
+<svg class="handle-visual" viewBox="0 0 520 330" role="img" aria-label="High center of gravity diagram for a mixer truck">
+<line x1="45" y1="285" x2="475" y2="285" stroke="#aeb8c2" stroke-width="6"/>
+<g transform="rotate(-7 260 285)">
+<ellipse cx="250" cy="132" rx="132" ry="76" fill="#dfe5ea" stroke="#111" stroke-width="5"/>
+<path d="M145 160 Q250 95 360 145 L350 190 Q250 225 155 195 Z" fill="#8a8f94"/>
+<rect x="382" y="118" width="78" height="112" rx="10" fill="#f2f2f2" stroke="#111" stroke-width="5"/>
+<rect x="405" y="132" width="42" height="42" fill="#17384a"/>
+<circle cx="155" cy="255" r="34" fill="#111"/><circle cx="225" cy="255" r="34" fill="#111"/><circle cx="415" cy="255" r="34" fill="#111"/>
+</g>
+<circle cx="270" cy="128" r="13" fill="#ff3b30" stroke="#fff" stroke-width="4"/>
+<line x1="270" y1="128" x2="390" y2="285" stroke="#ff3b30" stroke-width="5" stroke-dasharray="10 8"/>
+<text x="30" y="42" font-size="24">HIGH CENTER OF GRAVITY</text>
+<text x="30" y="72" font-size="18">Wet concrete rides high and shifts as the drum turns.</text>
+<text x="292" y="112" font-size="18">CG</text>
+</svg>
+<h3>Rollover physics</h3>
+<ul>
+<li>A loaded mixer carries weight high. The drum keeps concrete moving, so the center of gravity is not fixed like a load of lumber.</li>
+<li>Drum rotation carries concrete up one side of the drum. Charge or discharge direction and drum speed change where that weight rides, so a turn that felt fine empty can be too fast loaded.</li>
+<li>Higher slump moves more freely. Partial loads can surge. Speed, steering, braking, slope, and soft ground add together.</li>
+<li>Seat belt every time. Secure loose cab items. In a rollover, stay belted until the truck is stable.</li>
+</ul>
+</div>
+</div>
+<div class="grid">
+<div class="def-box"><h3>Braking and following distance</h3><p>Loaded weight and load surge stretch stopping distance. Leave a large space cushion, look far ahead, brake early and smoothly, and use gears and engine braking on grades. Hard braking in a curve shifts weight and can start a rollover or jackknife-type loss of control.</p></div>
+<div class="def-box"><h3>Backing</h3><p>Avoid backing when you can drive around. Walk the site first, agree on signals, use one trained spotter where required, keep people out from behind the truck, lower the window, and stop if you lose sight of the spotter. Get out and look when unsure.</p></div>
+<div class="def-box"><h3>Soft ground, ramps, and shoulders</h3><p>Walk questionable ground before driving on it. Keep wheels on firm, level support, stay back from trench and ditch edges, and do not park parallel to a weak edge when backing straight to the work is safer. A soft shoulder can pull a loaded mixer over at low speed.</p></div>
+<div class="def-box"><h3>Bridges, railroad, overhead</h3><p>Know height and weight. Check bridge and jobsite limits, never stop on railroad tracks, and watch drum, chute, ladders, and raised equipment around power lines and structures. When clearance is doubtful, stop and verify.</p></div>
+<div class="def-box"><h3>Jobsite hazards</h3><p>Look for workers, rebar, forms, pump hoses, trenches, overhead loads, blind corners, mud, slopes, and washout areas before moving. No riders on steps or running boards. Only authorized people in the cab.</p></div>
+<div class="def-box"><h3>Chute handling</h3><p>Keep hands out of pinch points, control chute swing, lock extensions, and never stand where a swinging or falling chute can hit you. Wash and secure the chute before travel.</p></div>
+</div>
+<div id="handlingQuiz"></div>
+</div>
+
+<div class="driver-card" id="crashCard">
+<h2>5. Crash and rollover links — learn from real incidents</h2>
+<p>These are safety lessons, not gore. Read what caused the crash pattern and what the driver could have done earlier: slower entry, better inspection, more space, a spotter, firmer ground, or stopping instead of pushing.</p>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.rmcao.org/wp-content/uploads/2021/09/Rollover-Prevention.pdf"><b>Concrete Ontario — Rollover Prevention</b><span>Ready-mix specific: pre-trip, dynamic load, high center of gravity, drum direction and speed, curves, ramps, and jobsite rollovers.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.trucknews.com/features/keeping-the-dirty-side-down/"><b>NRMCA rollover study — Keeping the dirty side down</b><span>Lessons from 136 ready-mix rollovers: rollovers at low speed, loss of focus, seat belts, curve speed, trench edges, and what to do if the truck goes over.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.nrmca.org/wp-content/uploads/2021/01/Safety02_01_2021.pdf"><b>NRMCA — Mixer Trucks and Backing Accident Prevention</b><span>Backing rules: plan ahead, walk the site, one trained spotter, mirrors, cameras, alarms, and stopping when unsure.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://my.nrmca.org/Main/Store/Store_Search.aspx?InitialText=SAFETY"><b>NRMCA Safety Programs</b><span>Industry programs including Rollover Prevention, Pre-trip Inspection for the Rear Discharge Mixer Truck, Working Safely On and Around Mixer Trucks, and backing spotter rules.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.fmcsa.dot.gov/rolloverprevention"><b>FMCSA — Cargo Tank Truck Rollover Prevention</b><span>Federal training video and toolbox on load shift, slosh and surge, speed cushions, sudden movements, and high-risk road areas. Tank-truck based, but the physics carries over to a moving mixer load.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/Cargo_Tank_Rollover_508.pdf"><b>FMCSA — Rollover Prevention Brochure</b><span>Short federal handout: most rollovers are preventable, driver error and inattention lead, brakes and tires matter, and load movement can roll a truck.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.osha.gov/sites/default/files/publications/3221_Concrete.pdf"><b>OSHA — Concrete Manufacturing Safety</b><span>Concrete hazards: cement dust and silica, wet-concrete burns, lockout, confined spaces in mixer drums, vehicles, slips, trips, and falls.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.irmca.com/association-highlights/safety-on-the-job-what-every-concrete-project-needs-to-know-about-ready-mix?hs_amp=true"><b>Indiana Ready Mixed Concrete Association — Ready Mix Safety</b><span>Jobsite delivery safety: ground support, overhead lines, delivery zones, spotters, communication, PPE, and chemical burns from wet concrete.</span></a>
+<a class="crash-link" target="_blank" rel="noopener" href="https://www.nhtsa.gov/sites/nhtsa.gov/files/fmvss/136_ESC_Hvy_Veh_PRIA.pdf"><b>NHTSA — Heavy Vehicle Stability Control Research</b><span>Technical background on roll stability and electronic stability control for heavy vehicles, and how many rollover and loss-of-control crashes stability systems are estimated to prevent.</span></a>
+</div>
+</section>
 </main>
 <footer>Batch Plant Trainer — training examples only. Always use your plant's approved mix designs.</footer>
 <script>
@@ -890,11 +1102,14 @@ function beep(freq){
  if(live.muted)return;
  try{
   var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
-  var ctx=beep.ctx||(beep.ctx=new AC()),o=ctx.createOscillator(),g=ctx.createGain();
+  var ctx=beep.ctx||(beep.ctx=new AC());if(ctx.state==='suspended')ctx.resume();var o=ctx.createOscillator(),g=ctx.createGain();
   o.frequency.value=freq||880;g.gain.value=0.05;o.connect(g);g.connect(ctx.destination);
   o.start();o.stop(ctx.currentTime+0.12);
  }catch(e){}
 }
+document.addEventListener('pointerdown',function unlockAudio(){
+ try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=beep.ctx||(beep.ctx=new AC());if(ctx.state==='suspended')ctx.resume();}catch(e){}
+},{once:true});
 function setLamp(id,on){var el=$(id);if(!el)return;if(on){el.classList.add('on');}else{el.classList.remove('on');}}
 function setStatus(t){$('panelStatus').textContent=t;}
 function setFeedback(t){$('feedback').textContent=t;}
@@ -1233,14 +1448,17 @@ async function enterControlRoom(){
  });
  var msg=$('crMsg');
  try{
-  if(document.documentElement.requestFullscreen){
-   await document.documentElement.requestFullscreen();
+  var rootEl=document.documentElement;
+  if(rootEl.requestFullscreen){
+   await rootEl.requestFullscreen();
+  }else if(rootEl.webkitRequestFullscreen){
+   rootEl.webkitRequestFullscreen();
   }
   if(screen.orientation&&screen.orientation.lock){
    await screen.orientation.lock('landscape');
    msg.textContent='Control room locked sideways. Monitor left, panel right.';
   }else{
-   msg.textContent='This browser will not lock sideways - turn your phone sideways for the control room.';
+   msg.textContent='iPhone/iPad Safari will not lock sideways - turn the device sideways for the control room. Portrait still works.';
   }
  }catch(e){
   msg.textContent='Browser would not lock it - turn your phone sideways for the control room.';
@@ -1716,6 +1934,218 @@ function renderQuestion(){
 $('nextQ').addEventListener('click',function(){qIndex++;renderQuestion();});
 renderQuestion();
 }
+</script>
+
+<script>
+'use strict';
+(function(){
+function el(id){return document.getElementById(id);}
+var driverScore=0,driverAnswered=0;
+function updateDriverScore(){el('driverScore').textContent='Driver score: '+driverScore+' / '+driverAnswered;}
+function addScore(right){driverAnswered++;if(right)driverScore++;updateDriverScore();}
+document.querySelectorAll('[data-driver-jump]').forEach(function(b){
+ b.addEventListener('click',function(){el(b.dataset.driverJump).scrollIntoView({behavior:'smooth',block:'start'});});
+});
+
+var PRE_GROUPS=[
+ {name:'1. Engine compartment',items:[
+  ['oil','Oil, coolant, belts, hoses','Levels, leaks, cracks, tension'],
+  ['steering','Steering box, linkage, power steering','Play, leaks, loose or damaged parts'],
+  ['leaksEngine','Under-engine leaks','Fresh oil, coolant, fuel, hydraulic fluid']]},
+ {name:'2. Cab',items:[
+  ['gauges','Gauges and warning lights','Air, oil, coolant, voltage, ABS and engine lights'],
+  ['controls','Steering wheel, pedals, shifter, drum controls','Free movement, no binding, correct response'],
+  ['seatbelt','Seat belt, seat, mirrors, horn, wipers','Belt latches, mirrors adjusted and secure'],
+  ['cabItems','Loose cab items and paperwork','Secure loose gear; license, medical, registration, permits, DVIR']]},
+ {name:'3. Front and lights',items:[
+  ['lights','Headlights, signals, markers, brake lights','Clean, working, correct color'],
+  ['frontTires','Steer tires and wheels','Pressure, tread, cuts, bulges, lugs, rim damage'],
+  ['frontSuspension','Front suspension and shocks','Broken leaves, leaks, loose mounts']]},
+ {name:'4. Driver side',items:[
+  ['fuelDef','Fuel and DEF tanks, caps, lines','Level, leaks, secure caps'],
+  ['frame','Frame, crossmembers, exhaust','Cracks, bends, loose or rubbing parts'],
+  ['waterTank','Water tank, pump, hoses, valves','Level, leaks, pressure, secure hoses'],
+  ['sideTires','Drive and tag tires, wheels, lugs','Pressure, dual spacing, tread, damage, lug tightness']]},
+ {name:'5. Rear, drum, chute',items:[
+  ['drum','Drum, fins, rollers, gearbox, hydraulic motor','Rotation, noise, leaks, roller contact and grease'],
+  ['chute','Chute, hopper, pins, locks, extensions','Cracks, bent pins, secure locks, clean discharge path'],
+  ['rearLights','Rear lights, reflectors, mud flaps','Working lights, flaps secure and legal height'],
+  ['ladder','Ladder, platform, handrails','Secure, clean, three-point contact possible']]},
+ {name:'6. Passenger side',items:[
+  ['passTires','Passenger-side tires, wheels, lugs','Pressure, tread, cuts, duals, lug tightness'],
+  ['suspension','Rear suspension, air bags, shocks','Leaks, height, broken or loose parts'],
+  ['bodyLeaks','Body, tank, hydraulic and water leaks','Fresh wet spots, drips, damaged lines']]},
+ {name:'7. Brakes and air',items:[
+  ['airBuild','Air build-up and governor cut-in / cut-out','Builds in time, pressures in range'],
+  ['airLeak','Air leak test','Applied and released leakage within limits'],
+  ['brakes','Service brake, parking brake, slack adjusters','Firm pedal, holds, pushrod travel in limits'],
+  ['lowAir','Low-air warning and spring brake test','Warning activates; spring brakes apply as required']]}
+];
+var DEFECTS={
+ oil:{symptom:'Coolant is below the minimum mark and a hose clamp is weeping.',action:'stop',why:'Low coolant plus an active leak can overheat the engine and strand a perishable load. Report it and do not dispatch until the shop clears it.'},
+ steering:{symptom:'Steering has excessive free play and power-steering fluid is leaking.',action:'stop',why:'Steering defects are do-not-dispatch. A loaded mixer gives you no spare control to give away.'},
+ gauges:{symptom:'Low-air warning light does not come on during the bulb check.',action:'stop',why:'If the warning system cannot warn you, you cannot trust it on the road. Report it and do not dispatch.'},
+ seatbelt:{symptom:'Driver seat belt webbing is cut halfway through.',action:'stop',why:'A cut belt can fail in a rollover, exactly when it matters most. Do not dispatch.'},
+ lights:{symptom:'One marker light is out, but headlights, signals, brake lights, and all other markers work.',action:'fix',why:'Replace or repair the marker before dispatch if driver-level repair is allowed, then recheck every light. If it cannot be fixed, write it up and follow company and legal requirements.'},
+ frontTires:{symptom:'Right steer tire is visibly low and has a sidewall bulge.',action:'stop',why:'A bulged steer tire can blow out and pull a loaded mixer hard. Do not dispatch.'},
+ fuelDef:{symptom:'DEF is at one-quarter tank. Fuel is full and there are no leaks.',action:'fix',why:'Top off DEF before dispatch so the truck does not derate with a load on. Recheck the cap and gauge.'},
+ waterTank:{symptom:'Water tank is nearly empty before the first load.',action:'fix',why:'Fill the water tank before dispatch. Washout water and approved trim water are part of being ready, then check for leaks.'},
+ sideTires:{symptom:'One drive tire is flat and its dual is carrying the load.',action:'stop',why:'Running on one dual overloads the remaining tire and can destroy both. Do not dispatch.'},
+ drum:{symptom:'One drum roller is dry, squealing, and has flat-spotted contact.',action:'stop',why:'A failing roller can damage the drum track and stop rotation with concrete inside. Report it and do not dispatch until the shop clears it.'},
+ chute:{symptom:'Chute lock pin is cracked and the chute can swing free.',action:'stop',why:'A free-swinging chute can strike a worker or fall in travel. Do not dispatch with a cracked lock pin.'},
+ rearLights:{symptom:'Left mud flap is torn but still secure, legal height, and not dragging.',action:'monitor',why:'Write it up and monitor it. It is safe today, but torn flaps get replaced before they tear loose.'},
+ ladder:{symptom:'Ladder and platform are caked with wet concrete and slippery.',action:'fix',why:'Clean the ladder and platform before dispatch. Falls from mixer equipment are a leading driver injury.'},
+ passTires:{symptom:'Two lug nuts are loose and one stud shows rust streaks.',action:'stop',why:'Loose lugs can become a wheel-off. Do not dispatch; the shop torques and inspects the wheel end.'},
+ suspension:{symptom:'One air bag is leaking down and the truck leans to that side.',action:'stop',why:'A leaning mixer has already given away rollover margin. Do not dispatch.'},
+ bodyLeaks:{symptom:'Small fresh hydraulic drip under a drum drive hose.',action:'stop',why:'Hydraulic leaks can become drum failure and create a slip and environmental hazard. Report it and do not dispatch until cleared.'},
+ airLeak:{symptom:'Air pressure drops faster than allowed during the leak test.',action:'stop',why:'Excess air leakage is a brake-system defect. Do not dispatch.'},
+ brakes:{symptom:'Parking brake will not hold the truck on a slight grade.',action:'stop',why:'If it will not hold parked, it is not ready for a jobsite. Do not dispatch.'},
+ cabItems:{symptom:'A heavy toolbox is loose on the passenger floor.',action:'fix',why:'Secure or remove loose cab items before dispatch. In a rollover, loose gear becomes flying debris.'}
+};
+var pre={defectIds:[],checked:{},found:{},actions:{},active:null,finished:false};
+function shuffled(list){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function itemLabel(id){
+ for(var g=0;g<PRE_GROUPS.length;g++)for(var i=0;i<PRE_GROUPS[g].items.length;i++)if(PRE_GROUPS[g].items[i][0]===id)return PRE_GROUPS[g].items[i][1];
+ return id;
+}
+function renderPreTrip(){
+ var html='';
+ PRE_GROUPS.forEach(function(group){
+  html+='<div class="inspect-group"><h3>'+group.name+'</h3>';
+  group.items.forEach(function(item){
+   html+='<button type="button" class="inspect-item" data-inspect="'+item[0]+'">'+item[1]+'<small>'+item[2]+'</small></button>';
+  });
+  html+='</div>';
+ });
+ el('preTripGrid').innerHTML=html;
+}
+function newPreTrip(){
+ pre={defectIds:shuffled(Object.keys(DEFECTS)).slice(0,4),checked:{},found:{},actions:{},active:null,finished:false};
+ renderPreTrip();
+ el('defectPanel').classList.remove('show');
+ el('preTripStatus').textContent='New walkaround ready. 4 defects are planted. Work in order and tap every item.';
+ el('preTripResult').textContent='Score comes from finding all 4 defects and choosing the right action for each.';
+}
+function markItem(id,cls,text){
+ var btn=document.querySelector('[data-inspect="'+id+'"]');
+ if(!btn)return;
+ btn.classList.remove('ok','defect','resolved');btn.classList.add(cls);
+ if(text)btn.innerHTML=itemLabel(id)+'<small>'+text+'</small>';
+}
+el('preTripGrid').addEventListener('click',function(ev){
+ var btn=ev.target.closest('[data-inspect]');
+ if(!btn||pre.finished)return;
+ var id=btn.dataset.inspect;
+ pre.checked[id]=true;
+ if(pre.defectIds.indexOf(id)>=0&&!pre.actions[id]){
+  pre.found[id]=true;pre.active=id;
+  markItem(id,'defect','DEFECT FOUND — choose the correct action below.');
+  el('defectTitle').textContent='Defect: '+itemLabel(id);
+  el('defectText').textContent=DEFECTS[id].symptom;
+  el('defectPanel').classList.add('show');
+  el('preTripStatus').textContent='Defect found at '+itemLabel(id)+'. Fix now, report and do not dispatch, or monitor?';
+  el('defectPanel').scrollIntoView({behavior:'smooth',block:'center'});
+ }else if(!pre.actions[id]){
+  markItem(id,'ok','Checked — OK.');
+  var total=0;PRE_GROUPS.forEach(function(g){total+=g.items.length;});
+  el('preTripStatus').textContent='Checked '+Object.keys(pre.checked).length+' of '+total+' items. Defects found: '+Object.keys(pre.found).length+' of 4.';
+ }
+});
+document.querySelectorAll('[data-defect-action]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  if(!pre.active||pre.finished)return;
+  var id=pre.active,choice=btn.dataset.defectAction,correct=DEFECTS[id].action;
+  pre.actions[id]=choice;
+  markItem(id,'resolved',(choice===correct?'Correct action. ':'Wrong action. ')+DEFECTS[id].why);
+  el('preTripStatus').textContent=(choice===correct?'Right call. ':'Wrong call. ')+DEFECTS[id].why;
+  el('defectPanel').classList.remove('show');
+  pre.active=null;
+ });
+});
+function finishPreTrip(){
+ if(pre.finished)return;
+ pre.finished=true;
+ var total=0;PRE_GROUPS.forEach(function(g){total+=g.items.length;});
+ var checked=Object.keys(pre.checked).length;
+ var found=0,correctActions=0,unsafe=false,missed=[];
+ pre.defectIds.forEach(function(id){
+  if(pre.found[id])found++;else missed.push(itemLabel(id)+': '+DEFECTS[id].symptom);
+  if(pre.actions[id]===DEFECTS[id].action)correctActions++;
+  if(DEFECTS[id].action==='stop'&&pre.actions[id]!=='stop')unsafe=true;
+  if(!pre.found[id])markItem(id,'defect','MISSED DEFECT — '+DEFECTS[id].symptom);
+ });
+ var points=found+correctActions;
+ driverAnswered+=8;driverScore+=points;updateDriverScore();
+ var verdict=unsafe?'DO NOT DISPATCH. A safety defect was missed or handled wrong.':(found===4&&correctActions===4?'READY AFTER FIXES AND WRITE-UPS. All defects found and handled right.':'RECHECK REQUIRED. Fix the missed or wrong calls before dispatch.');
+ el('preTripResult').innerHTML='<b>'+verdict+'</b><br>Checked '+checked+' of '+total+' items. Defects found '+found+' of 4. Correct actions '+correctActions+' of 4. Pre-trip score '+points+' / 8.'+(missed.length?'<br>Missed: '+missed.join(' | '):'');
+ el('defectPanel').classList.remove('show');
+ return {checked:checked,total:total,found:found,correctActions:correctActions,points:points,unsafe:unsafe,verdict:verdict};
+}
+el('finishPreTrip').addEventListener('click',finishPreTrip);
+el('newPreTrip').addEventListener('click',newPreTrip);
+
+var MID=[
+ {q:'Drum stops turning 20 minutes from the job with 9 yards on.',choices:['Stop in a safe place, set brakes, call dispatch and the shop; do not keep driving and hope','Speed up to get there before it sets','Add all the tank water and keep rolling','Reverse the drum and discharge on the shoulder'],answer:0,why:'A stopped drum lets concrete settle and start setting in one place. Stop safely and get instructions. Driving on can ruin the load and damage the drum.'},
+ {q:'Air pressure is dropping while driving and the low-air warning comes on.',choices:['Get safely off the road and stop before spring brakes apply; call for help','Pump the brakes to build pressure','Turn off the warning and finish the load','Drop a gear and keep going'],answer:0,why:'Falling air means brake failure is coming. Stop in a safe place while you still control where the truck stops.'},
+ {q:'Coolant temperature climbs toward the red on a grade.',choices:['Ease off, get safely stopped, idle or shut down per truck procedure, and call dispatch/shop','Keep pulling the grade to stay on schedule','Open the hot radiator cap right away','Add cold water to a hot engine immediately'],answer:0,why:'Overheating destroys engines and strands perishable loads. Stop safely, never open a hot pressurized cap, and follow the truck procedure.'},
+ {q:'Customer says the pour is delayed 90 minutes. Load is already 70 minutes old.',choices:['Call dispatch/QC now with batch time, slump, temperature, and drum status; follow their instruction','Add water every 15 minutes to keep it pretty','Park in the sun and wait without telling anyone','Discharge part of the load to lighten the truck'],answer:0,why:'Time, temperature, slump loss, and admixture life are QC decisions. Report early with facts; do not freelance with water.'}
+];
+var POST=[
+ {q:'End of shift: drum has a ring of hardened buildup starting on the fins.',choices:['Write it on the DVIR and tell the shop/plant now so cleaning is scheduled','Say nothing; buildup makes the drum stronger','Chip it alone inside the drum with no lockout or confined-space procedure','Add extra water tomorrow to dissolve it'],answer:0,why:'Buildup grows, unbalances the drum, and turns into chipping work. Report it early. Drum entry is lockout and confined-space work, never a solo shortcut.'},
+ {q:'Washout area is full and a ditch is right beside the truck.',choices:['Use only the approved washout area or containment; call dispatch/plant if none is available','Wash into the ditch, it is mostly water','Wash on the street and let traffic spread it','Skip washing and let it harden'],answer:0,why:'Concrete wash water is alkaline and regulated. Approved containment only.'},
+ {q:'You found a cracked chute pin after the last load.',choices:['Write it on the DVIR, tell the mechanic/dispatch, and tag it per company rule','Leave it for the next driver to find','Wire it together and say nothing','Remove the chute and drive without it'],answer:0,why:'Post-trip reporting protects the next driver and the public. The defect is not fixed until the shop clears it.'},
+ {q:'Parking for the night on a slight slope.',choices:['Level spot if possible, parking brake set, chock where required, equipment secured, drum left per plant procedure','Leave it in gear with brakes released','Park across the slope to save space','Leave chute unsecured so it drains'],answer:0,why:'Secure the truck so it cannot roll, swing, or surprise the next driver.'}
+];
+var HANDLING=[
+ {q:'Loaded mixer, freeway off-ramp posted 35 mph advisory, curve tightening.',choices:['Slow well below advisory before the ramp curve, smooth steering, no hard braking in the curve','Take it at 35 because the sign says so','Brake hard halfway through when it leans','Speed up so the load stays centered'],answer:0,why:'Advisory speeds are not loaded-mixer speeds. Entry speed decides the rollover before the curve starts.'},
+ {q:'Right turn at a tight intersection with a car waiting on your right.',choices:['Slow, use the space you need without inviting the car into the gap, watch rear off-tracking and tail swing','Swing far left first so the car can pass on the right','Cut the corner and let the tandems climb the curb','Turn fast before the car moves'],answer:0,why:'Rear wheels track inside and the tail swings out. Protect the gap, clear the curb, and turn slow.'},
+ {q:'Truck starts feeling light and leaning in a curve.',choices:['Ease off throttle, straighten smoothly as space allows, regain control, then brake','Jerk the wheel the other way','Slam the brakes while steering hard','Accelerate out of it'],answer:0,why:'Sudden steering or braking adds lateral force. Smooth inputs give the tires and load a chance to settle.'},
+ {q:'Backing to a pump on a crowded site. Spotter disappears from the mirror.',choices:['Stop immediately and do not move until the spotter is visible and signals are clear','Keep backing slow, he is probably fine','Honk and continue','Watch only the backup camera'],answer:0,why:'No spotter in sight means stop. Cameras help; they do not replace a trained spotter and a walked site.'},
+ {q:'Jobsite entrance is soft, rutted, and slopes toward a ditch.',choices:['Stop, walk it, and refuse or reroute until firm level support is provided','Charge through with momentum','Ride the high edge beside the ditch','Let the customer guide you from the ditch side'],answer:0,why:'Soft ground and side slope roll mixers at walking speed. Firm, level support is not optional.'},
+ {q:'Following traffic at highway speed, loaded, drum turning.',choices:['Large space cushion, long eye lead, early smooth braking','Follow close so cars do not cut in','Ride the brake to stay ready','Match car following distance'],answer:0,why:'Weight plus surge means long stopping distance. Space is your brake pedal insurance.'},
+ {q:'Railroad crossing ahead, traffic backed up on the other side.',choices:['Stop before the tracks until there is room to clear completely','Stop on the tracks with traffic','Race the gates if no train is visible','Shift gears on the crossing'],answer:0,why:'Never stop on tracks. Wait until the whole truck can clear.'},
+ {q:'Chute is swung out and a laborer grabs it while you are moving the truck.',choices:['Stop, set brakes, and reset the plan: nobody holds or rides equipment while the truck moves','Creep forward slow so he can guide it','Tell him to hang on tighter','Swing the chute to shake him off'],answer:0,why:'People and moving mixers do not mix. Stop, communicate, and move only with everyone clear.'}
+];
+function renderScenarios(containerId,items,prefix){
+ var html='';
+ items.forEach(function(item,i){
+  html+='<div class="scenario"><h3>'+prefix+' '+(i+1)+'</h3><p>'+item.q+'</p>';
+  item.choices.forEach(function(choice,j){
+   html+='<button type="button" class="choice" data-scenario="'+containerId+'" data-index="'+i+'" data-choice="'+j+'">'+choice+'</button>';
+  });
+  html+='<div class="scenario-feedback" id="'+containerId+'Feedback'+i+'"></div></div>';
+ });
+ el(containerId).innerHTML=html;
+}
+function answerScenario(containerId,items,index,choice,btn){
+ var item=items[index],feedback=el(containerId+'Feedback'+index);
+ if(feedback.dataset.done)return false;
+ feedback.dataset.done='1';
+ var right=choice===item.answer;
+ addScore(right);
+ btn.classList.add(right?'right':'wrong');
+ var buttons=document.querySelectorAll('[data-scenario="'+containerId+'"][data-index="'+index+'"]');
+ buttons.forEach(function(b){if(parseInt(b.dataset.choice,10)===item.answer)b.classList.add('right');});
+ feedback.innerHTML='<p class="'+(right?'good':'bad')+'">'+(right?'Right.':'Not quite.')+'</p><p>'+item.why+'</p>';
+ return right;
+}
+function wireScenarios(containerId,items){
+ el(containerId).addEventListener('click',function(ev){
+  var btn=ev.target.closest('[data-scenario]');
+  if(!btn)return;
+  answerScenario(containerId,items,parseInt(btn.dataset.index,10),parseInt(btn.dataset.choice,10),btn);
+ });
+}
+renderScenarios('midQuiz',MID,'Mid-trip scenario');
+renderScenarios('postQuiz',POST,'Post-trip scenario');
+renderScenarios('handlingQuiz',HANDLING,'Handling scenario');
+wireScenarios('midQuiz',MID);
+wireScenarios('postQuiz',POST);
+wireScenarios('handlingQuiz',HANDLING);
+newPreTrip();
+updateDriverScore();
+window.DriverTrainer={newPreTrip:newPreTrip,finishPreTrip:finishPreTrip,getPreTrip:function(){return pre;},answerScenario:answerScenario,MID:MID,POST:POST,HANDLING:HANDLING,DEFECTS:DEFECTS,PRE_GROUPS:PRE_GROUPS,getScore:function(){return {score:driverScore,answered:driverAnswered};}};
+})();
 </script>
 </body>
 </html>

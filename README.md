@@ -63,3 +63,33 @@ Same pattern as Mixer Truck Mechanic: its own GitHub repo `batch-plant-trainer`,
 upload `index.html`, `server.js`, `package.json`, `README.md`, then either
 GitHub Pages (free, serves `index.html`) or Railway (`node server.js`, no volume,
 no env vars needed).
+
+## Driver module
+
+6. **Driver** — pre-trip interactive walkaround with 4 randomized planted
+   defects per run and fix/report/monitor decisions, mid-trip checks and
+   scenarios, post-trip washout/DVIR/parking, mixer handling (high center of
+   gravity, drum rotation, correct turns, braking, backing, soft ground,
+   ramps, bridges, railroad, jobsite and chute hazards) with SVG visuals and
+   scored scenarios, plus a crash/rollover links section (Concrete Ontario,
+   NRMCA, FMCSA, OSHA, IRMCA, NHTSA).
+
+## Phone and tablet install (Android + Apple)
+
+The app is built for Android Chrome and iPhone/iPad Safari: safe-area insets
+for notch/home bar, 48px+ tap targets, 16px+ inputs so iOS does not zoom,
+audio unlock on first tap, graceful rotate prompt where orientation lock is
+not available (iOS Safari), and dynamic viewport height handling.
+
+**Android (Chrome):** open the app link, tap the ⋮ menu, tap
+**Add to Home screen** (or **Install app** if shown), confirm. The trainer
+opens full-screen from the home-screen icon.
+
+**iPhone / iPad (Safari):** open the app link in Safari, tap the **Share**
+button, tap **Add to Home Screen**, tap **Add**. The trainer opens
+full-screen from the home-screen icon. Turn the device sideways for the
+landscape control room; iOS does not allow web apps to lock orientation, so
+the app prompts instead of forcing rotation.
+
+No app store, no account. An internet connection is needed to load the page
+unless the host/browser has it cached.
