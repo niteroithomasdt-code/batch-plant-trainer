@@ -1,7 +1,7 @@
 /* Batch Plant Trainer service worker - offline app shell.
    Bump CACHE_VERSION whenever index.html or assets change so
    installed phones pick up the new build. */
-var CACHE_VERSION = 'bpt-v1';
+var CACHE_VERSION = 'bpt-v2';
 var APP_SHELL = [
   './',
   './index.html',

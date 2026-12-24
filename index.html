@@ -14,13 +14,20 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>Batch Plant Trainer</title>
 <style>
-#installBtn{display:none;margin:12px auto 0;background:#ff7a00;color:#111;font-size:19px;padding:14px 26px;border-radius:12px;min-height:54px}
-#installModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;padding:20px}
-#installModal.show{display:flex;align-items:center;justify-content:center}
-#installCard{background:#23282e;border:3px solid #ff7a00;border-radius:16px;max-width:520px;width:100%;padding:24px;color:#f2f2f2}
-#installCard h2{color:#ffb000;margin:0 0 12px}
-#installCard li{font-size:18px;line-height:1.55;margin:8px 0}
-#installClose{width:100%;margin-top:14px;background:#ff7a00;color:#111}
+#installBtn{display:block;margin:12px auto 0;background:#ff7a00;color:#111;font-size:19px;padding:14px 26px;border-radius:12px;min-height:54px}
+#installModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#installModal.show{display:flex;align-items:flex-start;justify-content:center}
+#installCard{background:#23282e;border:3px solid #ff7a00;border-radius:16px;max-width:560px;width:100%;padding:22px;color:#f2f2f2;margin:auto}
+#installCard h2{color:#ffb000;margin:0 0 10px}
+#installCard h3{color:#ffd27a;margin:18px 0 6px;font-size:19px}
+#installCard p{font-size:17px;line-height:1.5;margin:8px 0}
+#installCard ol{margin:6px 0;padding-left:24px}
+#installCard li{font-size:17px;line-height:1.5;margin:7px 0}
+#installCard .install-note{background:#4a2b00;border:2px solid #ffb000;border-radius:10px;padding:12px;color:#ffe2a8;font-weight:bold}
+#installLinkText{word-break:break-all;background:#111417;border:1px solid #59636e;border-radius:8px;padding:10px;font-size:15px}
+#installCopy{width:100%;margin-top:10px;background:#39414a;color:#fff}
+#installCopyStatus{min-height:24px;color:#7dff8a;font-weight:bold;text-align:center}
+#installClose{width:100%;margin-top:8px;background:#ff7a00;color:#111}
 </style>
 <style>
 *{box-sizing:border-box}
@@ -286,11 +293,32 @@ input[type=range]{-webkit-appearance:auto;appearance:auto;min-height:48px}
 <div id="installModal" role="dialog" aria-modal="true" aria-label="Install instructions">
 <div id="installCard">
 <h2>Put BatchTrainer on your home screen</h2>
+<p class="install-note">First: if you opened this inside another app (Facebook, Messenger, text messages, or this chat), installing may not work there. Copy the link below, open <b>Chrome</b> on Android or <b>Safari</b> on iPhone, paste the link, then follow the steps for your phone.</p>
+<p id="installLinkText">https://niteroithomasdt-code.github.io/batch-plant-trainer/</p>
+<button id="installCopy" type="button">COPY LINK</button>
+<p id="installCopyStatus" aria-live="polite"></p>
+<h3>Android — Chrome</h3>
 <ol>
-<li>Tap the <b>Share</b> button in Safari (square with an arrow pointing up).</li>
-<li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-<li>Tap <b>Add</b>. The BatchTrainer icon lands on your home screen and opens full-screen like an app, even offline.</li>
+<li>Open the link in <b>Chrome</b>.</li>
+<li>Tap the orange <b>INSTALL APP ON THIS PHONE</b> button. If Chrome shows an install box, tap <b>Install</b>.</li>
+<li>If no install box appears, tap Chrome's <b>three-dot menu</b> (top right).</li>
+<li>Tap <b>Add to Home screen</b>, then tap <b>Install</b> (on some phones it says <b>Add</b>).</li>
 </ol>
+<h3>Android — Samsung Internet</h3>
+<ol>
+<li>Open the link in <b>Samsung Internet</b>.</li>
+<li>Tap the <b>menu</b> button (three lines, usually bottom right).</li>
+<li>Tap <b>Add page to</b>, then <b>Home screen</b>.</li>
+<li>Tap <b>Add</b>. If Samsung offers <b>Install app</b>, choose that instead.</li>
+</ol>
+<h3>iPhone or iPad — Safari</h3>
+<ol>
+<li>Open the link in <b>Safari</b> (installing only works from Safari on iPhone).</li>
+<li>Tap the <b>Share</b> button (square with an arrow pointing up).</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+<li>Tap <b>Add</b>.</li>
+</ol>
+<p>The BatchTrainer icon lands on your home screen and opens full-screen like an app, even offline.</p>
 <button id="installClose" type="button">GOT IT</button>
 </div>
 </div>
@@ -2179,6 +2207,9 @@ var deferredPrompt=null;
 var btn=document.getElementById('installBtn');
 var modal=document.getElementById('installModal');
 var closeBtn=document.getElementById('installClose');
+var copyBtn=document.getElementById('installCopy');
+var copyStatus=document.getElementById('installCopyStatus');
+var INSTALL_URL='https://niteroithomasdt-code.github.io/batch-plant-trainer/';
 function isStandalone(){
  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
 }
@@ -2194,27 +2225,53 @@ window.addEventListener('beforeinstallprompt',function(ev){
  showBtn();
 });
 window.addEventListener('appinstalled',function(){deferredPrompt=null;hideBtn();});
-if(isIOS())showBtn();
+function showInstallHelp(){if(modal)modal.classList.add('show');}
+function hideInstallHelp(){if(modal)modal.classList.remove('show');}
+function copyInstallLink(){
+ function done(ok){if(copyStatus)copyStatus.textContent=ok?'Link copied. Paste it in Chrome or Safari.':'Copy did not work. Press and hold the link above to copy it.';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(INSTALL_URL).then(function(){done(true);},function(){fallbackCopy();});
+ }else{fallbackCopy();}
+ function fallbackCopy(){
+  var ta=document.createElement('textarea');
+  ta.value=INSTALL_URL;
+  ta.setAttribute('readonly','');
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  done(ok);
+ }
+}
+showBtn();
 if(btn)btn.addEventListener('click',function(){
  if(deferredPrompt){
-  deferredPrompt.prompt();
-  deferredPrompt.userChoice.then(function(choice){
-   if(choice&&choice.outcome==='accepted')hideBtn();
-   deferredPrompt=null;
-  });
- }else if(modal){
-  modal.classList.add('show');
+  var promptEvent=deferredPrompt;
+  deferredPrompt=null;
+  promptEvent.prompt();
+  if(promptEvent.userChoice&&promptEvent.userChoice.then){
+   promptEvent.userChoice.then(function(choice){
+    if(choice&&choice.outcome==='accepted'){hideBtn();}
+    else{showInstallHelp();}
+   },function(){showInstallHelp();});
+  }
+ }else{
+  showInstallHelp();
  }
 });
-if(closeBtn)closeBtn.addEventListener('click',function(){modal.classList.remove('show');});
-if(modal)modal.addEventListener('click',function(ev){if(ev.target===modal)modal.classList.remove('show');});
+if(copyBtn)copyBtn.addEventListener('click',copyInstallLink);
+if(closeBtn)closeBtn.addEventListener('click',hideInstallHelp);
+if(modal)modal.addEventListener('click',function(ev){if(ev.target===modal)hideInstallHelp();});
 if(isStandalone())hideBtn();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
  window.addEventListener('load',function(){
   navigator.serviceWorker.register('sw.js').catch(function(){});
  });
 }
-window.BatchTrainerInstall={isStandalone:isStandalone,isIOS:isIOS,hasPrompt:function(){return !!deferredPrompt;}};
+window.BatchTrainerInstall={isStandalone:isStandalone,isIOS:isIOS,hasPrompt:function(){return !!deferredPrompt;},showInstallHelp:showInstallHelp,hideInstallHelp:hideInstallHelp,copyInstallLink:copyInstallLink,installUrl:INSTALL_URL};
 })();
 </script>
 </body>
