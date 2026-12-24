@@ -178,6 +178,9 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 <li><b>Air content</b> is tiny bubbles intentionally entrained for freeze-thaw protection. Too little risks scaling; too much cuts strength.</li>
 <li><b>Yield</b> is how much concrete the batch actually makes. If the load yields short, the customer runs out; over-yield means you gave away material and the mix proportions per yard are off.</li>
 </ul></div>
+<div class="card"><h2>Ticket replay: P35AFR and the 30.4 gallons held back</h2>
+<p>Jango's Dec 11, 2026 ticket (Truck 314, Plant 16, 10.00 yd, 3500# with 25% fly ash, 5 in slump) is loaded in the Simulator as <b>P35AFR - 3500# 25% fly ash (Ticket Replay)</b>. It is his real ticket replayed for learning — plant designs and procedures still govern production.</p>
+<p>Read the water this way: total design water was <b>290 gal</b>. The plant batched <b>199.00 gal</b>, the aggregate brought <b>1.08 gal</b> of moisture water, and the sand brought <b>59.49 gal</b> — sand moisture did most of the withholding. That made <b>Actual Water 259.6 gal</b> in the drum (1.08 + 59.49 + 199.00), with <b>To Add 30.4 gal</b> held back for the site. Adding all 30.4 gal at the site brings the load to the 290 gal design total and the design 5 in slump without exceeding the design w/c (printed Design W/C 0.54, Actual W/C 0.49 before that site addition). Adding beyond the 30.4 gal breaks the design w/c — that is where slump chasing starts costing strength.</p></div>
 <div class="card"><h2>Batch sequence and timing</h2><p>A typical sequence: aggregates onto the belt or into the weigh hopper, cement weighed separately, water metered, admixtures dispensed at their set point in the sequence, everything charged into the drum, then mixing revolutions at charging speed before dropping to agitating speed. Order matters — cement dumped onto dry aggregate can ball up; admixture added at the wrong time may not work as intended. The plant computer runs the sequence, but the batch man watches scales, moisture, and timing and catches what the computer cannot see.</p></div>
 <div class="card"><h2>Scale tolerances</h2><p>Scales must weigh within tolerance of target. Typical industry tolerances (ASTM C94 style): cementitious ±1%, aggregates ±2%, water and admixtures ±1–3% depending on the item and plant standard. Out-of-tolerance batches get adjusted or held — they do not just go out the gate and hope.</p></div>
 <div class="card"><h2>Common mistakes</h2>
@@ -335,14 +338,58 @@ var MIXES=[
  {id:'m3000',name:'3000 PSI - general flatwork (training)',cement:470,scm:80,scmName:'Fly ash',stone:1800,sand:1250,water:270,air:5,admixName:'Water reducer',admixOzPerCwt:4,slump:'4 in'},
  {id:'m4000',name:'4000 PSI - structural (training)',cement:560,scm:70,scmName:'Fly ash',stone:1780,sand:1200,water:265,air:5,admixName:'Water reducer',admixOzPerCwt:5,slump:'4 in'},
  {id:'m5000',name:'5000 PSI - high strength (training)',cement:650,scm:100,scmName:'Slag',stone:1760,sand:1180,water:255,air:5,admixName:'High-range water reducer',admixOzPerCwt:8,slump:'5 in'},
- {id:'grout',name:'Flowable fill / grout (training)',cement:200,scm:300,scmName:'Fly ash',stone:0,sand:2550,water:450,air:5,admixName:'None',admixOzPerCwt:0,slump:'Flowable'}
+ {id:'grout',name:'Flowable fill / grout (training)',cement:200,scm:300,scmName:'Fly ash',stone:0,sand:2550,water:450,air:5,admixName:'None',admixOzPerCwt:0,slump:'Flowable'},
+ {id:'p35afr',name:'P35AFR - 3500# 25% fly ash (Ticket Replay)',cement:347,scm:128,scmName:'Fly ash (FLY113)',stone:1807.904,sand:1473.84,water:241.86,air:'-',admixName:'CO2 + MRWR + HYST',admixOzPerCwt:6.002,slump:'5 in',ticket:true}
 ];
+/* Jango's real ticket, Dec 11 2026, Truck 314, Plant 16, 10.00 CYDS, slump 5 in.
+   Replay for learning only - plant approved designs govern production. */
+var TICKET={yards:10,sandMoisture:3.50,stoneMoisture:0.05,
+ rows:[
+  {key:'cem',label:'CEM111',required:3470,batched:3460,unit:'lb'},
+  {key:'fly',label:'FLY113',required:1280,batched:1280,unit:'lb'},
+  {key:'agg',label:'AGG111',required:18079.04,batched:18000,unit:'lb'},
+  {key:'sand',label:'SANA11',required:14738.40,batched:14680,unit:'lb'},
+  {key:'water',label:'WATER',required:199.19,batched:199.00,unit:'gal'},
+  {key:'co2',label:'CO2',required:71.30,batched:72,unit:'oz'},
+  {key:'mrwr',label:'MRWR',required:166.30,batched:167,unit:'oz'},
+  {key:'hyst',label:'HYST',required:47.50,batched:49,unit:'oz'}],
+ aggMoistureGal:1.08,sandMoistureGal:59.49,actualWaterGal:259.6,toAddGal:30.4,
+ designWaterGal:290,designWc:0.54,actualWc:0.49,elapsed:'4:34'};
+function ticketCalc(mix,yards,sandM,stoneM){
+ var scale=yards/TICKET.yards;
+ var baseSandGal=TICKET.sandMoistureGal*scale, baseAggGal=TICKET.aggMoistureGal*scale;
+ var sandGal=(sandM===TICKET.sandMoisture)?baseSandGal:baseSandGal*(Math.max(0,sandM)/TICKET.sandMoisture);
+ var aggGal=(stoneM===TICKET.stoneMoisture)?baseAggGal:baseAggGal*(Math.max(0,stoneM)/TICKET.stoneMoisture);
+ var batchGal=TICKET.rows[4].required*scale-(sandGal-baseSandGal)-(aggGal-baseAggGal);
+ var rows=TICKET.rows.map(function(r){
+  var req=r.required*scale;
+  if(r.key==='water')req=batchGal;
+  if(r.key==='sand')req=r.required*scale+(sandGal-baseSandGal)*8.34;
+  if(r.key==='agg')req=r.required*scale+(aggGal-baseAggGal)*8.34;
+  return {key:r.key,label:r.label,required:req,batched:r.batched*scale,unit:r.unit};
+ });
+ var cement=3470*scale, scm=1280*scale, cementitious=cement+scm;
+ var sandWet=rows[3].required, stoneWet=rows[2].required;
+ var batchWater=batchGal*8.34;
+ return {ticket:true,yards:yards,scale:scale,cement:cement,scm:scm,cementitious:cementitious,
+  sandSSD:sandWet,stoneSSD:stoneWet,sandDry:sandWet,stoneDry:stoneWet,
+  sandWet:sandWet,stoneWet:stoneWet,sandFree:sandGal*8.34,stoneFree:aggGal*8.34,
+  sandMoistureGal:sandGal,aggMoistureGal:aggGal,
+  baseSandMoistureGal:baseSandGal,baseAggMoistureGal:baseAggGal,
+  totalWater:TICKET.designWaterGal*scale*8.34,batchWater:batchWater,batchGallons:batchGal,
+  withheld:(sandGal+aggGal)*8.34,wc:TICKET.designWc,actualWc:TICKET.actualWc,
+  designWaterGal:TICKET.designWaterGal*scale,actualWaterGal:TICKET.actualWaterGal*scale,
+  ticketBatchedWaterGal:TICKET.rows[4].batched*scale,toAddGal:TICKET.toAddGal*scale,
+  admixOz:(71.30+166.30+47.50)*scale,ticketRows:rows,
+  totalWet:cement+scm+sandWet+stoneWet+batchWater};
+}
 function dryWeight(ssdLb,absorptionPct){return ssdLb/(1+absorptionPct/100);}
 function wetWeight(dryLb,moisturePct){return dryLb*(1+moisturePct/100);}
 function freeWater(dryLb,moisturePct,absorptionPct){return dryLb*(moisturePct-absorptionPct)/100;}
 function waterCementRatio(waterLb,cementitiousLb){return waterLb/cementitiousLb;}
 function gallons(lb){return lb/8.34;}
 function batchCalc(mix,yards,sandM,sandA,stoneM,stoneA){
+ if(mix.ticket)return ticketCalc(mix,yards,sandM,stoneM);
  var sandSSD=mix.sand*yards, stoneSSD=mix.stone*yards;
  var sandDry=dryWeight(sandSSD,sandA), stoneDry=dryWeight(stoneSSD,stoneA);
  var sandWet=wetWeight(sandDry,sandM), stoneWet=wetWeight(stoneDry,stoneM);
@@ -386,13 +433,14 @@ function slumpVerdict(slumpIn,targetSlumpIn){
 if(typeof module!=='undefined'&&module.exports){
  module.exports={MIXES:MIXES,dryWeight:dryWeight,wetWeight:wetWeight,freeWater:freeWater,
  waterCementRatio:waterCementRatio,gallons:gallons,batchCalc:batchCalc,
- toleranceCheck:toleranceCheck,maxAddedWater:maxAddedWater,variancePct:variancePct,canPressStep:canPressStep,stepFeedback:stepFeedback,slumpFromWater:slumpFromWater,slumpVerdict:slumpVerdict,STEP_NAMES:STEP_NAMES};
+ toleranceCheck:toleranceCheck,maxAddedWater:maxAddedWater,variancePct:variancePct,canPressStep:canPressStep,stepFeedback:stepFeedback,slumpFromWater:slumpFromWater,slumpVerdict:slumpVerdict,STEP_NAMES:STEP_NAMES,TICKET:TICKET,ticketCalc:ticketCalc};
 }
 
 if(typeof document!=='undefined'){
 function $(id){return document.getElementById(id);}
 function fmt(n){return Math.round(n).toLocaleString('en-US');}
 function fmt1(n){return (Math.round(n*10)/10).toLocaleString('en-US');}
+function fmt2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
 document.querySelectorAll('nav button').forEach(function(b){
  b.addEventListener('click',function(){
   document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active');});
@@ -453,7 +501,8 @@ function renderTargets(){
   html+='<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+' '+r[3]+'</td><td>'+fmt(r[2])+' '+r[3]+'</td><td>'+(r[2]?variancePct(r[1],r[2]).toFixed(1)+'%':'-')+'</td><td><span class="tol-dot '+tolClass(r[4])+'"></span></td></tr>';
  });
  html+='</table>';
- if(lastCalc)html+='<p>Moisture withheld: <b>'+fmt(lastCalc.withheld)+' lb</b> ('+fmt1(gallons(lastCalc.withheld))+' gal) stays out of batch water. Sand wet '+fmt(lastCalc.sandWet)+' lb, stone wet '+fmt(lastCalc.stoneWet)+' lb.</p>';
+ if(lastCalc&&lastCalc.ticket)html+='<p>Moisture water on ticket: aggregate <b>'+fmt2(lastCalc.baseAggMoistureGal)+' gal</b> + sand <b>'+fmt2(lastCalc.baseSandMoistureGal)+' gal</b>. Held back for site: <b>To Add '+fmt1(lastCalc.toAddGal)+' gal</b>.</p>';
+ else if(lastCalc)html+='<p>Moisture withheld: <b>'+fmt(lastCalc.withheld)+' lb</b> ('+fmt1(gallons(lastCalc.withheld))+' gal) stays out of batch water. Sand wet '+fmt(lastCalc.sandWet)+' lb, stone wet '+fmt(lastCalc.stoneWet)+' lb.</p>';
  $('targetTable').innerHTML=html;
 }
 function renderSteps(){
@@ -522,6 +571,26 @@ function renderCalc(){
  var inp=currentInputs(), c=batchCalc(inp.mix,inp.yards,inp.sandM,inp.sandA,inp.stoneM,inp.stoneA);
  lastCalc=c; lastMix=inp.mix;
  live.slumpTarget=parseFloat(inp.mix.slump)||8;
+ if(c.ticket){
+  var thtml='<p><b>Ticket replay for learning</b> - Dec 11, 2026, Truck 314, Plant 16, original load 10.00 yd, slump 5 in, batch elapsed '+TICKET.elapsed+'. Targets scale proportionally if you change yards. Plant designs govern production.</p>';
+  thtml+='<table><tr><th>Material</th><th>Required</th><th>Ticket batched</th><th>% Var</th></tr>';
+  c.ticketRows.forEach(function(r){
+   thtml+='<tr><td>'+r.label+'</td><td>'+fmt2(r.required)+' '+r.unit+'</td><td>'+fmt2(r.batched)+' '+r.unit+'</td><td>'+variancePct(r.required,r.batched).toFixed(2)+'%</td></tr>';
+  });
+  thtml+='</table>';
+  thtml+='<p>Moisture: aggregate <b>0.05%</b>, sand <b>3.50%</b> (absorption was not printed on the ticket, so those fields are not used in the replay).</p>';
+  thtml+='<p>Water breakdown: aggregate moisture <b>'+fmt2(c.baseAggMoistureGal)+' gal</b> + sand moisture <b>'+fmt2(c.baseSandMoistureGal)+' gal</b> + batch water <b>'+fmt2(c.ticketBatchedWaterGal)+' gal</b> = <b>Actual Water '+fmt1(c.actualWaterGal)+' gal</b>.</p>';
+  thtml+='<p class="big">Batch water target: '+fmt2(c.batchGallons)+' gal &nbsp; To Add (held for site): '+fmt1(c.toAddGal)+' gal</p>';
+  thtml+='<p>Total design water <b>'+fmt1(c.designWaterGal)+' gal</b>. Design W/C <b>0.54</b>, Actual W/C <b>0.49</b> as printed. Target slump <b>5 in</b>: batch to the ticket, then adding all the To Add water at the site reaches design slump without exceeding design w/c. Beyond that breaks w/c.</p>';
+  $('simOut').innerHTML=thtml;
+  $('monMix').textContent='P35AFR';
+  $('monLoad').textContent=inp.yards+' yd';
+  $('monWater').textContent=fmt1(c.batchGallons)+' gal';
+  $('monWC').textContent='0.54 / 0.49';
+  $('monWithheld').textContent=fmt1(c.toAddGal)+' gal held';
+  updatePlant();
+  return;
+ }
  var html='<table><tr><th>Ingredient</th><th>Design SSD lb</th><th>Dry lb</th><th>Scale (wet) lb</th></tr>';
  html+='<tr><td>Cement</td><td>'+fmt(c.cement)+'</td><td>-</td><td>'+fmt(c.cement)+'</td></tr>';
  html+='<tr><td>'+inp.mix.scmName+'</td><td>'+fmt(c.scm)+'</td><td>-</td><td>'+fmt(c.scm)+'</td></tr>';
@@ -633,6 +702,22 @@ function finishManual(key){
 }
 function printTicket(){
  var inp=currentInputs(),c=lastCalc,t=targets(),a=live.actual;
+ if(c&&c.ticket){
+  var th='<div class="ticket"><h3>BATCH TICKET - P35AFR TICKET REPLAY</h3>';
+  th+='<p>Dec 11, 2026 - Truck 314 - Plant 16 - '+inp.yards+' yd - slump 5 in - batch elapsed '+TICKET.elapsed+' (original ticket)</p><table>';
+  th+='<tr><th>Material</th><th>Required</th><th>Ticket batched</th><th>% Var</th></tr>';
+  c.ticketRows.forEach(function(r){
+   th+='<tr><td>'+r.label+'</td><td>'+fmt2(r.required)+' '+r.unit+'</td><td>'+fmt2(r.batched)+' '+r.unit+'</td><td>'+variancePct(r.required,r.batched).toFixed(2)+'%</td></tr>';
+  });
+  th+='</table>';
+  th+='<p>Your run: aggregates '+fmt(a.agg)+' lb, cement + fly ash '+fmt(a.cement)+' lb, batch water '+fmt1(gallons(a.water))+' gal, admixtures '+fmt1(a.admix)+' oz.</p>';
+  th+='<p>Water: '+fmt2(c.baseAggMoistureGal)+' gal (aggregate moisture) + '+fmt2(c.baseSandMoistureGal)+' gal (sand moisture) + '+fmt2(c.ticketBatchedWaterGal)+' gal (batch) = <b>Actual Water '+fmt1(c.actualWaterGal)+' gal</b>. <b>To Add '+fmt1(c.toAddGal)+' gal</b> held for site. Total design water '+fmt1(c.designWaterGal)+' gal.</p>';
+  th+='<p>Design W/C <b>0.54</b> - Actual W/C <b>0.49</b> as printed. Slump: <b>'+(live.slump===null?'not tested':live.slump.toFixed(1)+' in - '+slumpVerdict(live.slump,live.slumpTarget))+'</b> (target 5 in).</p>';
+  th+='<p>Adding all the To Add water at the site reaches the design 5 in slump without exceeding design w/c. More than that breaks w/c.</p>';
+  th+='<p>Ticket replay for learning only - plant approved designs govern production.</p></div>';
+  $('simOut').innerHTML=th;
+  return;
+ }
  function row(name,target,actual,unit){
   return '<tr><td>'+name+'</td><td>'+fmt(target)+' '+unit+'</td><td>'+fmt(actual)+' '+unit+'</td><td>'+variancePct(target,actual).toFixed(1)+'%</td></tr>';
  }
@@ -661,7 +746,7 @@ function beginStep(step){
   if(lastCalc.batchWater<0){setFeedback('Moisture too high for this mix - retest before batching.');return;}
   live.step=1;beep(880);
   setStatus('NEXT: CHARGE AGGREGATES');
-  setFeedback('Mix figured. Moisture-corrected targets are on the monitor. Press 2 CHARGE AGGREGATES.');
+  setFeedback(lastCalc.ticket?'P35AFR ticket loaded: 5 in slump target, '+fmt1(lastCalc.toAddGal)+' gal held back as To Add. Press 2 CHARGE AGGREGATES.':'Mix figured. Moisture-corrected targets are on the monitor. Press 2 CHARGE AGGREGATES.');
   updatePlant();return;
  }
  live.running=true;live.activeStep=step;live.activeKey=MAT_KEYS[step]||null;live.mixElapsed=0;
@@ -746,7 +831,18 @@ async function enterControlRoom(){
 document.querySelectorAll('.crBtn').forEach(function(b){
  b.addEventListener('click',enterControlRoom);
 });
-['mix','yards','sandM','sandA','stoneM','stoneA'].forEach(function(id){
+$('mix').addEventListener('change',function(){
+ if($('mix').value==='p35afr'){
+  $('yards').value=10;$('sandM').value='3.5';$('stoneM').value='0.05';
+  $('sandA').value='';$('stoneA').value='';
+  resetLive('P35AFR ticket replay loaded: 10 yd, sand moisture 3.50%, aggregate moisture 0.05%, 5 in slump. Press 1 SELECT MIX + YARDS.');
+ }else{
+  if($('sandA').value==='')$('sandA').value='1.2';
+  if($('stoneA').value==='')$('stoneA').value='0.8';
+  resetLive('Inputs changed. Press 1 SELECT MIX + YARDS.');
+ }
+});
+['yards','sandM','sandA','stoneM','stoneA'].forEach(function(id){
  $(id).addEventListener('change',function(){resetLive('Inputs changed. Press 1 SELECT MIX + YARDS.');});
 });
 resetLive();
@@ -794,6 +890,10 @@ function makeQuestions(){
   choices:['Stop, refill/replace the tote, verify dose, tell QC/dispatch which loads were affected','Add extra water to make slump and say nothing','Double the dose on the next load to catch up','Ignore it, admixture is optional'],
   answer:0,
   why:'Water in place of admixture raises w/c and cuts strength. Fix the supply, verify the dispenser, and flag the affected loads so they can be checked. Never double-dose to catch up.'});
+ qs.push({q:'Ticket replay P35AFR: 10 yd, Actual Water 259.6 gal in the drum, To Add 30.4 gal printed on the ticket, design slump 5 in. How much water can go in at the site and stay inside the design?',
+  choices:['30.4 gal - all of the To Add, no more','As much as it takes to look right','None - site water is never allowed','60.8 gal - double it for a 5 in slump'],
+  answer:0,
+  why:'Total design water was 290 gal. The plant batched 199.00 gal and moisture brought 1.08 gal from the aggregate plus 59.49 gal from the sand, for 259.6 gal actual. The 30.4 gal To Add was held back on purpose: adding all of it reaches 290 gal and the design 5 in slump without exceeding design w/c (printed 0.54, actual 0.49 before the addition). Past 30.4 gal, w/c breaks and strength pays.'});
  var sandDryN=dryWeight(1250*8,1.2), freeN=freeWater(sandDryN,5.0,1.2);
  qs.push({numeric:true,expected:Math.round(freeN),tolerance:25,
   q:'Numeric: 8 yd load, sand design 1,250 lb/yd SSD, absorption 1.2%, sand moisture 5.0%. How many pounds of free water does the sand bring in? (Type a number, within 25 lb counts.)',
