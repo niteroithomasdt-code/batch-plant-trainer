@@ -147,6 +147,62 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 .mode-row button.sel{background:#ffb000;color:#111}
 .feedback{min-height:54px;background:#111417;border:2px solid #ffb000;border-radius:10px;padding:10px;font-size:17px;font-weight:bold;color:#ffe2a8;margin:10px 0}
 @media(orientation:landscape) and (min-width:640px){.seqbtn{min-height:60px;font-size:16px}.plant-svg{max-height:46vh}}
+
+/* QC Lab + driver phase */
+.qc-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.qc-card{background:#23282e;border:1px solid #454e58;border-left:8px solid #35c759;border-radius:12px;padding:16px;margin:14px 0}
+.qc-card h2{color:#7dff8a;margin:0 0 8px}
+.qc-card p{font-size:17px;line-height:1.5}
+.tool-wrap{background:linear-gradient(180deg,#101820,#050705);border:2px solid #2c3a2c;border-radius:12px;padding:6px;margin:10px 0}
+.tool-svg{width:100%;height:auto;display:block}
+.tool-label{fill:#cfd6dd;font-size:14px;font-weight:bold;font-family:Arial}
+.tool-read{fill:#7dff8a;font-size:20px;font-weight:bold;font-family:Courier New,monospace}
+.metal{fill:#39414a;stroke:#aeb8c2;stroke-width:3}
+.pan{fill:#59636e;stroke:#d7dee6;stroke-width:3}
+.sample-sand{fill:#d9a441}.sample-stone{fill:#7d8791}
+.steam{stroke:#bfe6ff;stroke-width:4;fill:none;stroke-linecap:round;opacity:0}
+.steam.on{opacity:.9}
+.progress{height:22px;background:#111417;border:2px solid #454e58;border-radius:8px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;width:0;background:#ffb000;transition:width .12s linear}
+.qc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.qc-btns button{min-height:62px}
+.qc-btns button:disabled{opacity:.38}
+.qc-btns button.sel{background:#ffb000;color:#111}
+.qc-feedback{min-height:64px;background:#111417;border:2px solid #35c759;border-radius:10px;padding:12px;font-size:17px;font-weight:bold;color:#dfffe5;margin:10px 0;line-height:1.45}
+.driver-phase{display:none;background:#1d2126;border:4px solid #ff7a00;border-radius:14px;padding:16px;margin:14px 0}
+.driver-phase.show{display:block}
+.driver-phase h2{color:#ffb000;letter-spacing:2px;margin:0 0 8px}
+.driver-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.driver-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+input[type=range]{accent-color:#ff7a00;min-height:54px}
+.rev-counter{font-family:Courier New,monospace;font-size:44px;color:#7dff8a;text-align:center;background:#050705;border-radius:10px;padding:12px}
+@media(orientation:landscape) and (min-width:640px){
+ .qc-grid{grid-template-columns:1fr 1fr;align-items:start}
+ .driver-grid{grid-template-columns:3fr 2fr;align-items:start}
+ .qc-card{max-height:calc(100vh - 165px);overflow-y:auto}
+}
+
+/* Slump definitions reference */
+.ref-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.ref-table{min-width:560px}
+.ref-table th,.ref-table td{text-align:left;vertical-align:top;line-height:1.4}
+.ref-table td:first-child{font-weight:bold;color:#ffd27a;white-space:nowrap}
+.def-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.def-box{background:#111417;border:2px solid #454e58;border-radius:12px;padding:14px}
+.def-box h3{margin-top:0}
+.def-box.good-box{border-color:#35c759}.def-box.warn-box{border-color:#ffb000}.def-box.bad-box{border-color:#ff3b30}
+.slump-visual{width:100%;height:auto;display:block;background:#0b0e0b;border:2px solid #2c3a2c;border-radius:10px;margin:8px 0}
+.slump-visual .base{stroke:#aeb8c2;stroke-width:5;stroke-linecap:round}
+.slump-visual .ghost{fill:none;stroke:#ffb000;stroke-width:3;stroke-dasharray:7 6}
+.slump-visual .patty{fill:#9aa5af;stroke:#d7dee6;stroke-width:2}
+.slump-visual .stone-dot{fill:#59636e}
+.slump-visual .water-line{stroke:#54c1ff;stroke-width:4;stroke-linecap:round}
+.slump-visual text{fill:#cfd6dd;font-size:15px;font-weight:bold;font-family:Arial}
+.glossary-list{columns:2;column-gap:34px;padding-left:22px}
+.glossary-list li{break-inside:avoid;margin:0 0 12px}
+.ref-jump{width:100%;margin-top:10px}
+@media(max-width:700px){.glossary-list{columns:1}.ref-table{min-width:500px}}
+@media(orientation:landscape) and (min-width:640px){.def-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -158,8 +214,9 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 <nav>
 <button data-tab="lessons" class="active">1. Lessons</button>
 <button data-tab="sim">2. Simulator</button>
-<button data-tab="quiz">3. Practice</button>
-<button data-tab="ref">4. Reference</button>
+<button data-tab="qc">3. QC Lab</button>
+<button data-tab="quiz">4. Practice</button>
+<button data-tab="ref">5. Reference</button>
 </nav>
 <main>
 
@@ -356,6 +413,146 @@ footer{text-align:center;color:#9aa5af;padding:20px}
 <div class="panel-status" id="panelStatus">READY</div>
 </div>
 </div>
+
+<div class="driver-phase" id="driverPhase">
+<h2>DRIVER: SLUMP THE LOAD</h2>
+<p style="font-size:17px;line-height:1.5">Truck 314 is at the job. Ticket is printed — now the driver slumps his own load before anybody adds water. Test first, add only inside the allowance, remix, retest, and the added water goes on the ticket.</p>
+<div class="driver-grid">
+<div>
+<div class="tool-wrap"><svg class="tool-svg" viewBox="0 0 640 300" role="img" aria-label="Driver slump test at the job">
+<text class="tool-label" x="24" y="30">AT THE JOB — TRUCK 314</text>
+<ellipse cx="170" cy="128" rx="118" ry="52" fill="#e7edf1" stroke="#111" stroke-width="3"/>
+<text x="112" y="122" font-family="Arial Black,Arial" font-size="27" font-weight="900" fill="#ff6a00">LAUREN</text>
+<text x="138" y="152" font-family="Arial Black,Arial" font-size="25" font-weight="900" fill="#111">314</text>
+<path d="M292 92 H348 L372 252 H268 Z" fill="rgba(255,122,0,.18)" stroke="#ff7a00" stroke-width="5"/>
+<path id="drvConeFill" d="M268 252 H372 L366 212 H274 Z" fill="#9aa5af" opacity="0"/>
+<ellipse id="drvPatty" cx="320" cy="252" rx="52" ry="8" fill="#9aa5af" stroke="#555" stroke-width="2" opacity="0"/>
+<rect x="205" y="252" width="260" height="14" rx="4" fill="#39414a" stroke="#aeb8c2" stroke-width="2"/>
+<line id="drvRod" x1="430" y1="52" x2="392" y2="190" stroke="#d7dee6" stroke-width="9" stroke-linecap="round"/>
+<text class="tool-label" x="486" y="80">WATER</text>
+<rect x="492" y="92" width="86" height="110" rx="12" fill="#17384d" stroke="#6fc3ff" stroke-width="3"/>
+<rect id="drvWaterLevel" x="502" y="112" width="66" height="80" fill="#2f9be8"/>
+<text id="drvWaterRead" class="tool-read" x="492" y="232">0 gal</text>
+<text class="tool-label" x="24" y="282">Job slump:</text><text id="drvSlumpRead" class="tool-read" x="140" y="282">not tested</text>
+</svg></div>
+<div class="driver-readouts">
+<div class="readout"><div class="lab">TARGET SLUMP</div><div class="val" id="drvTarget">-</div></div>
+<div class="readout"><div class="lab">ALLOWANCE LEFT</div><div class="val" id="drvAllowance">-</div></div>
+<div class="readout"><div class="lab">ADDED ON SITE</div><div class="val" id="drvAdded">0 gal</div></div>
+<div class="readout"><div class="lab">W/C NOW / MAX</div><div class="val" id="drvWc">-</div></div>
+</div>
+<div class="qc-feedback" id="drvFeedback">Batch and print the ticket first — then this phase opens.</div>
+</div>
+<div class="panel">
+<h2>DRIVER PANEL</h2>
+<button class="pushbtn green" id="drvTestBtn" type="button">DAMPEN CONE + PLATE</button>
+<label>Water to add this time (gallons)</label>
+<input id="drvGallons" type="range" min="0" max="45" step="0.1" value="0">
+<div class="rev-counter" id="drvGalRead">0 gal</div>
+<div class="qc-btns">
+<button id="drvMinus5" type="button">-5 GAL</button><button id="drvPlus5" type="button">+5 GAL</button>
+<button id="drvMinus1" type="button">-1 GAL</button><button id="drvPlus1" type="button">+1 GAL</button>
+</div>
+<button class="pushbtn amber" id="drvAddBtn" type="button" disabled>ADD WATER TO DRUM</button>
+<button class="pushbtn steel" id="drvNoWaterBtn" type="button" disabled>ADD NO WATER — LOAD IS RIGHT</button>
+<label>Remix revolutions at mixing speed (hold to spin)</label>
+<div class="rev-counter" id="drvRevRead">0 / 30 REV</div>
+<button class="pushbtn green" id="drvSpinBtn" type="button" disabled>HOLD TO SPIN DRUM</button>
+<button class="pushbtn red" id="drvFinishBtn" type="button" disabled>RECORD ON TICKET + FINISH</button>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="qc">
+<div class="rotate-banner"><span class="rotate-icon">&#8635;</span><span>Turn your phone sideways — aggregate tester and slump tester side by side, like a QC bench.</span></div>
+<div class="qc-grid">
+<div class="qc-card">
+<h2>AGGREGATE TESTER — MOISTURE</h2>
+<p>Real tools, real order: scoop a sample, weigh it wet, dry it all the way, weigh it dry. Moisture % = (wet − dry) ÷ dry × 100. A stale moisture number quietly ruins loads — yesterday's sand after last night's rain is not today's sand.</p>
+<div class="tool-wrap"><svg class="tool-svg" viewBox="0 0 640 300" role="img" aria-label="Aggregate moisture testing tools">
+<text class="tool-label" x="24" y="28">STOCKPILE</text>
+<path id="aggPile" class="sample-sand" d="M20 150 L105 55 L190 150 Z" stroke="#111" stroke-width="3"/>
+<circle cx="80" cy="120" r="5" fill="#8a6420"/><circle cx="120" cy="132" r="4" fill="#8a6420"/><circle cx="102" cy="96" r="4" fill="#8a6420"/>
+<g id="aggScoop"><path class="metal" d="M205 92 L268 92 L252 132 L220 132 Z"/><rect class="metal" x="252" y="78" width="58" height="13" rx="6"/></g>
+<text class="tool-label" x="205" y="160">SCOOP</text>
+<text class="tool-label" x="330" y="28">SAMPLE PAN + SCALE</text>
+<path class="pan" d="M318 118 H452 L430 150 H340 Z"/>
+<path id="aggPanFill" class="sample-sand" d="M340 118 Q385 92 430 118 Z" opacity="0"/>
+<rect class="metal" x="330" y="150" width="110" height="58" rx="8"/>
+<rect x="348" y="162" width="74" height="30" rx="4" fill="#050705"/>
+<text id="aggScaleRead" class="tool-read" x="356" y="185">0 g</text>
+<text class="tool-label" x="482" y="28">DRYER / HOT PLATE</text>
+<rect class="metal" x="478" y="70" width="138" height="104" rx="10"/>
+<rect x="494" y="86" width="82" height="62" rx="6" fill="#101820" stroke="#6fc3ff" stroke-width="2"/>
+<path id="aggDryPan" class="pan" d="M502 132 H568 L558 146 H512 Z" opacity="0"/>
+<circle cx="596" cy="98" r="9" fill="#ffb000"/><rect x="588" y="120" width="16" height="34" rx="4" fill="#111"/>
+<path id="steam1" class="steam" d="M518 78 q8 -14 0 -28"/><path id="steam2" class="steam" d="M546 78 q8 -14 0 -28"/>
+<text class="tool-label" x="24" y="205">Wet weight:</text><text id="aggWetRead" class="tool-read" x="150" y="205">—</text>
+<text class="tool-label" x="24" y="242">Dry weight:</text><text id="aggDryRead" class="tool-read" x="150" y="242">—</text>
+<text class="tool-label" x="330" y="205">Moisture:</text><text id="aggMoistRead" class="tool-read" x="440" y="205">—</text>
+<text class="tool-label" x="330" y="242">Material:</text><text id="aggMatRead" class="tool-read" x="440" y="242">SAND</text>
+</svg></div>
+<div class="progress"><div id="dryProgress"></div></div>
+<div class="qc-btns">
+<button id="aggSandBtn" class="sel" type="button">TEST SAND</button>
+<button id="aggStoneBtn" type="button">TEST STONE</button>
+<button id="aggScoopBtn" class="primary" type="button">1. SCOOP SAMPLE</button>
+<button id="aggWeighWetBtn" type="button" disabled>2. WEIGH WET</button>
+<button id="aggDryBtn" type="button" disabled>3. DRY IT</button>
+<button id="aggWeighDryBtn" type="button" disabled>4. WEIGH DRY</button>
+<button id="aggSendBtn" class="primary" type="button" disabled>SEND MOISTURE TO BATCH PANEL</button>
+<button id="aggNewBtn" type="button">NEW SAMPLE</button>
+</div>
+<div class="qc-feedback" id="aggFeedback">Pick sand or stone, then scoop a sample from the pile. Sand usually runs wetter than stone.</div>
+<p><b>Absorption / SSD note:</b> this test gives <b>total moisture</b>. The batch panel still needs absorption: free moisture = total moisture − absorption. Above absorption, the pile gives water to the mix. Below it, the pile drinks mix water. SSD is the in-between point mix designs are written for.</p>
+</div>
+
+<div class="qc-card">
+<h2>SLUMP TESTER — CONE TEST</h2>
+<p>Actual tools: cone, base plate, tamping rod, scoop, strike-off bar, tape. Dampen everything, three layers, rod each layer 25 times, strike off level, lift straight up, measure the drop. Crooked lift = shear slump = retest.</p>
+<div class="tool-wrap"><svg class="tool-svg" viewBox="0 0 640 330" role="img" aria-label="Slump cone testing tools">
+<text class="tool-label" x="24" y="28">SCOOP</text>
+<path class="metal" d="M28 70 L112 70 L94 112 L46 112 Z"/><rect class="metal" x="98" y="54" width="62" height="13" rx="6"/>
+<text class="tool-label" x="500" y="28">TAMPING ROD</text>
+<line id="qcRod" x1="540" y1="44" x2="500" y2="190" stroke="#d7dee6" stroke-width="9" stroke-linecap="round"/>
+<circle cx="544" cy="40" r="10" fill="#ffb000"/>
+<text class="tool-label" x="452" y="222">STRIKE-OFF BAR</text>
+<rect class="metal" x="452" y="232" width="150" height="14" rx="5"/>
+<rect x="170" y="272" width="300" height="16" rx="4" fill="#39414a" stroke="#aeb8c2" stroke-width="2"/>
+<text class="tool-label" x="250" y="312">BASE PLATE</text>
+<g id="qcConeGroup">
+<path d="M292 92 H348 L372 272 H268 Z" fill="rgba(255,122,0,.18)" stroke="#ff7a00" stroke-width="5"/>
+<path id="qcConeFill" d="M268 272 H372 L366 228 H274 Z" fill="#9aa5af" opacity="0"/>
+<rect x="282" y="76" width="76" height="14" rx="6" fill="#ff7a00"/>
+</g>
+<ellipse id="qcPatty" cx="320" cy="272" rx="52" ry="8" fill="#9aa5af" stroke="#555" stroke-width="2" opacity="0"/>
+<g id="qcTape" opacity="0">
+<rect x="392" y="92" width="26" height="180" fill="#ffd27a" stroke="#111" stroke-width="2"/>
+<line x1="392" y1="92" x2="418" y2="92" stroke="#111" stroke-width="3"/>
+<line id="qcTapeLine" x1="350" y1="150" x2="430" y2="150" stroke="#ff3b30" stroke-width="4"/>
+<text id="qcTapeRead" class="tool-read" x="430" y="158">—</text>
+</g>
+<text class="tool-label" x="24" y="170">Layer:</text><text id="qcLayerRead" class="tool-read" x="100" y="170">—</text>
+<text class="tool-label" x="24" y="208">Rod count:</text><text id="qcRodRead" class="tool-read" x="150" y="208">0 / 25</text>
+<text class="tool-label" x="24" y="246">Result:</text><text id="qcSlumpRead" class="tool-read" x="120" y="246">not tested</text>
+</svg></div>
+<label>Target slump (standalone test)</label>
+<select id="qcTarget"><option value="3">3 in</option><option value="4" selected>4 in</option><option value="5">5 in</option><option value="6">6 in</option></select>
+<label>Standalone water trim (gal per yard, if no load batched)</label>
+<input id="qcTrim" type="range" min="-1.5" max="2.5" step="0.5" value="0">
+<div class="qc-feedback" id="qcFeedback">Press DAMPEN CONE + PLATE to start. If you batched a load in the Simulator, this test reads that load's water accuracy.</div>
+<div class="qc-btns">
+<button id="qcMainBtn" class="primary" type="button">DAMPEN CONE + PLATE</button>
+<button id="qcCrookedBtn" type="button" disabled>LIFT CROOKED (SEE WHAT HAPPENS)</button>
+<button id="qcRetestBtn" type="button">RETEST / RESET CONE</button>
+<button id="qcToSimBtn" type="button">GO TO SIMULATOR</button>
+<button id="qcSlumpDefsBtn" class="primary ref-jump" type="button">ALL SLUMP DEFINITIONS</button>
+</div>
+<p>Technique matters: rod through each layer without pounding the plate, keep the cone held down with your feet, lift in one steady straight motion, then measure from the top of the cone to the center of the patty.</p>
+</div>
+</div>
 </section>
 
 <section id="quiz">
@@ -385,18 +582,151 @@ Yield check: actual unit weight vs design unit weight tells you if the load made
 <tr><td>Water</td><td>±1%</td></tr>
 <tr><td>Admixtures</td><td>±3%</td></tr></table>
 <p>Always follow the plant's own standard and the project spec — these are training numbers.</p></div>
-<div class="card"><h2>Glossary</h2>
+
+<div class="card" id="slumpDefinitions">
+<h2>All slump definitions</h2>
+<p><b>Slump</b> is how far a fresh cone of concrete drops after the slump cone is lifted straight up. It is a quick field check of <b>consistency</b> — how stiff or fluid the concrete acts right now — and one clue about <b>workability</b>, meaning how easy it is to place, consolidate, pump, and finish.</p>
+<div class="def-grid">
+<div class="def-box good-box"><h3>Slump IS</h3><ul>
+<li>A consistency / workability check.</li>
+<li>A warning light for water, moisture, admixture, temperature, or time problems.</li>
+<li>Measured in inches (or millimetres) from the original cone height to the settled concrete.</li>
+</ul></div>
+<div class="def-box warn-box"><h3>Slump is NOT</h3><ul>
+<li><b>Not strength.</b> A wet, high-slump load can be weak; a low-slump load can be strong.</li>
+<li><b>Not water content by itself.</b> Admixtures, aggregate shape and grading, air, temperature, and time also move slump.</li>
+<li><b>Not permission to add water.</b> Water still has to stay inside the design w/c and ticket allowance.</li>
+</ul></div>
+<div class="def-box"><h3>How to read it</h3><p>Low slump = stiff, harder to place and finish. High slump = fluid, easier to place but more risk of segregation, bleeding, shrinkage, and lost strength if water caused it. The right slump is the one the job specified — not the highest number.</p></div>
+</div>
+
+<h3>Three slump types</h3>
+<div class="def-grid">
+<div class="def-box good-box">
+<svg class="slump-visual" viewBox="0 0 300 190" role="img" aria-label="True slump visual">
+<path class="ghost" d="M118 25 H182 L205 150 H95 Z"/>
+<path class="patty" d="M82 150 L105 72 Q150 52 195 72 L218 150 Z"/>
+<circle class="stone-dot" cx="128" cy="112" r="6"/><circle class="stone-dot" cx="166" cy="98" r="5"/><circle class="stone-dot" cx="180" cy="128" r="6"/>
+<line class="base" x1="45" y1="152" x2="255" y2="152"/>
+<text x="92" y="180">TRUE SLUMP</text></svg>
+<h3>True slump</h3>
+<p>The concrete settles fairly evenly and keeps its general shape. This is the valid result you measure and record.</p>
+</div>
+<div class="def-box warn-box">
+<svg class="slump-visual" viewBox="0 0 300 190" role="img" aria-label="Shear slump visual">
+<path class="ghost" d="M118 25 H182 L205 150 H95 Z"/>
+<path class="patty" d="M70 150 L112 82 L158 58 L190 92 L232 150 Z"/>
+<path d="M112 82 L190 92" stroke="#ff3b30" stroke-width="5"/>
+<circle class="stone-dot" cx="128" cy="122" r="6"/><circle class="stone-dot" cx="184" cy="124" r="6"/>
+<line class="base" x1="45" y1="152" x2="255" y2="152"/>
+<text x="82" y="180">SHEAR SLUMP</text></svg>
+<h3>Shear slump — retest</h3>
+<p>One side shears or slides sideways instead of settling evenly. It often means the cone was lifted crooked or twisted, the sample was poor, or the mix is harsh. <b>Throw that result out and retest</b> with a fresh sample and a straight lift.</p>
+</div>
+<div class="def-box bad-box">
+<svg class="slump-visual" viewBox="0 0 300 190" role="img" aria-label="Collapse slump visual">
+<path class="ghost" d="M118 25 H182 L205 150 H95 Z"/>
+<ellipse class="patty" cx="150" cy="140" rx="112" ry="16"/>
+<circle class="stone-dot" cx="104" cy="138" r="7"/><circle class="stone-dot" cx="150" cy="132" r="8"/><circle class="stone-dot" cx="198" cy="139" r="7"/>
+<path class="water-line" d="M48 156 H252"/>
+<line class="base" x1="30" y1="158" x2="270" y2="158"/>
+<text x="62" y="184">COLLAPSE SLUMP</text></svg>
+<h3>Collapse slump</h3>
+<p>The concrete falls apart and spreads flat. Usually too wet, overdosed with admixture, or segregating — stone and mortar are separating. Do not chase it with more water. Record it and follow QC / dispatch procedure.</p>
+</div>
+</div>
+
+<h3>Slump ranges — plain-language classes</h3>
+<div class="ref-table-wrap"><table class="ref-table">
+<tr><th>Slump</th><th>Class</th><th>How it acts</th><th>Typical use</th></tr>
+<tr><td>0–1 in</td><td>Zero / dry</td><td>Very stiff; holds shape; needs strong vibration or compaction.</td><td>Paving, precast, curb and gutter, dry-cast work.</td></tr>
+<tr><td>1–2 in</td><td>Low</td><td>Stiff but placeable with vibration.</td><td>Pavement, footings, mass concrete, some slabs.</td></tr>
+<tr><td>2–4 in</td><td>Medium</td><td>Normal workable concrete for most jobs.</td><td>General flatwork, slabs, footings, beams, many walls.</td></tr>
+<tr><td>4–6 in</td><td>High</td><td>Fluid and easier to pump or place around steel.</td><td>Pump mixes, walls, columns, congested reinforcement.</td></tr>
+<tr><td>6 in +</td><td>Flowing</td><td>Very fluid; watch segregation closely. Special mixes may be designed this way.</td><td>Tremie, drilled shafts, flowable fill, self-consolidating concrete when specified.</td></tr>
+</table></div>
+<p>These are training ranges, not a spec. The project documents, approved mix, and plant QC set the real target.</p>
+
+<h3>European EN slump classes</h3>
+<div class="ref-table-wrap"><table class="ref-table">
+<tr><th>EN class</th><th>Slump range</th><th>About in inches</th><th>Plain meaning</th></tr>
+<tr><td>S1</td><td>10–40 mm</td><td>0.4–1.6 in</td><td>Dry to low.</td></tr>
+<tr><td>S2</td><td>50–90 mm</td><td>2.0–3.5 in</td><td>Medium, general work.</td></tr>
+<tr><td>S3</td><td>100–150 mm</td><td>3.9–5.9 in</td><td>High, pump / walls / columns.</td></tr>
+<tr><td>S4</td><td>160–210 mm</td><td>6.3–8.3 in</td><td>Very fluid.</td></tr>
+<tr><td>S5</td><td>220 mm +</td><td>8.7 in +</td><td>Flowing.</td></tr>
+</table></div>
+
+<h3>Typical slump by application</h3>
+<div class="ref-table-wrap"><table class="ref-table">
+<tr><th>Application</th><th>Typical training range</th><th>Why</th></tr>
+<tr><td>Pavement / paving</td><td>0–2 in</td><td>Stiff mix holds shape and finish; too wet can segregate and weaken the surface.</td></tr>
+<tr><td>Slab / flatwork</td><td>3–5 in</td><td>Enough flow to screed and finish without watering the surface.</td></tr>
+<tr><td>Footing</td><td>2–4 in</td><td>Placeable around steel while staying stable in the form or trench.</td></tr>
+<tr><td>Wall</td><td>4–6 in</td><td>Flows down and around reinforcement with vibration.</td></tr>
+<tr><td>Column</td><td>4–6 in</td><td>Needs flow in a narrow form; segregation control matters.</td></tr>
+<tr><td>Pump mix</td><td>4–6 in</td><td>Pumpable without being soupy; grading and fines matter as much as slump.</td></tr>
+<tr><td>Tremie / underwater</td><td>6 in +</td><td>Must flow and self-level under water without washing apart; special mix design.</td></tr>
+<tr><td>Flowable fill</td><td>Flowing</td><td>Made to flow into trenches and voids and self-level; strength is intentionally low.</td></tr>
+</table></div>
+
+<h3>Target, specified, maximum, and tolerance</h3>
 <ul>
-<li><b>SSD</b> — saturated surface dry; aggregate pores full, surface dry. The condition mix designs assume.</li>
-<li><b>Absorption</b> — water held inside aggregate pores at SSD, as a percent of dry weight.</li>
-<li><b>Free moisture</b> — surface water above SSD that becomes mix water.</li>
-<li><b>Cementitious</b> — cement plus fly ash, slag, and similar binders combined.</li>
-<li><b>w/c (w/cm)</b> — water divided by cement (or cementitious) by weight.</li>
-<li><b>Slump</b> — workability measure from the cone test, in inches.</li>
-<li><b>Air content</b> — percent of tiny entrained air bubbles in fresh concrete.</li>
-<li><b>Yield</b> — actual volume a batch produces versus what it was supposed to make.</li>
-<li><b>Batch ticket</b> — the record of mix, load size, target and actual weights, water, and admixtures.</li>
-<li><b>Trim water</b> — small water adjustment to hit slump, kept inside the w/c limit.</li>
+<li><b>Specified slump</b> — the slump written in the project spec or order.</li>
+<li><b>Target slump</b> — the number the plant aims for when batching so normal variation still lands in spec. Target and specified are related, but they are not always the same number.</li>
+<li><b>Maximum slump</b> — the highest slump allowed. Over maximum can mean rejection even if the crew likes how it places.</li>
+<li><b>Tolerance</b> — how far above or below the specified slump a test may fall and still pass. General ASTM C94-style training example: <b>±1 in</b> for specified slump up to 4 in, and <b>±1.5 in</b> when specified slump is over 4 in. The actual spec and purchase agreement govern.</li>
+<li><b>Example:</b> specified 5 in with ±1.5 in tolerance means 3.5–6.5 in passes on slump alone. Water, w/c, air, temperature, and time still have to pass too.</li>
+</ul>
+
+<h3>Slump loss and what changes slump</h3>
+<p><b>Slump loss</b> is the drop in slump as concrete sits, travels, heats up, and starts to hydrate. A load can leave the plant right and arrive stiff. Hot weather, long haul, drum time, dry aggregate drinking water, and cement / admixture reactions all speed it up.</p>
+<div class="ref-table-wrap"><table class="ref-table">
+<tr><th>Factor</th><th>Effect on slump</th><th>Batch-man lesson</th></tr>
+<tr><td>Water</td><td>More water raises slump fast.</td><td>Fastest fix and fastest way to break w/c, strength, and durability.</td></tr>
+<tr><td>Aggregate moisture</td><td>Wet piles add hidden water; dry piles absorb mix water.</td><td>Test moisture and update the panel. Stale moisture makes slump wander.</td></tr>
+<tr><td>Aggregate shape / grading</td><td>Angular, harsh, or poorly graded aggregate lowers workability; rounded, well-graded aggregate flows better.</td><td>Same water does not mean same slump with different rock and sand.</td></tr>
+<tr><td>Admixtures</td><td>Water reducers and high-range reducers raise slump without the same water increase. Retarders / stabilizers hold slump longer. Accelerators can shorten working time.</td><td>Dose, timing, temperature, and compatibility matter. Never double-dose to catch up.</td></tr>
+<tr><td>Temperature</td><td>Hot concrete loses slump faster and sets sooner; cold concrete stays workable longer but gains strength slower.</td><td>Summer loads need tighter moisture, time, and admixture control.</td></tr>
+<tr><td>Time / drum revolutions</td><td>Slump generally falls with time and mixing.</td><td>Batch, travel, wait, and discharge time are part of the mix whether anyone writes them down or not.</td></tr>
+<tr><td>Air content</td><td>Entrained air usually improves workability and finishability at the same water.</td><td>Low air can feel harsh; high air can cut strength and yield.</td></tr>
+<tr><td>Cement / fly ash / slag</td><td>Binder amount, fineness, and type change water demand and slump retention.</td><td>Fly ash often helps workability; slag and cement changes can change the clock.</td></tr>
+</table></div>
+<p><b>Rule to remember:</b> fix slump with the approved plan — correct moisture, admixture, and only the water the ticket allows. Chasing slump with unlimited water trades a pretty cone test for a weaker load.</p>
+</div>
+<div class="card"><h2>Glossary</h2>
+<ul class="glossary-list">
+<li><b>SSD (saturated surface dry)</b> — aggregate pores are full of water, but the surface is dry. Mix designs are normally written assuming aggregate is in this condition.</li>
+<li><b>Absorption</b> — water held inside aggregate pores at SSD, stated as a percent of dry aggregate weight. Dry aggregate below SSD will absorb mix water.</li>
+<li><b>Total moisture</b> — all water in or on the aggregate sample, found by weighing wet, drying, and weighing dry.</li>
+<li><b>Free moisture</b> — surface water above SSD that becomes mix water. Free moisture = total moisture − absorption. Positive free moisture means withhold batch water; negative means the pile will drink water.</li>
+<li><b>Cementitious</b> — cement plus fly ash, slag, silica fume, and similar binders combined.</li>
+<li><b>w/c or w/cm</b> — total water weight divided by cement or total cementitious weight. Lower usually means stronger and more durable; extra site water raises it.</li>
+<li><b>Slump</b> — drop of a fresh concrete cone, in inches or millimetres. A consistency / workability check, not a strength test.</li>
+<li><b>True slump</b> — even settlement that keeps the general cone shape; the valid measurement.</li>
+<li><b>Shear slump</b> — one side shears or slides sideways; invalid result, retest with a fresh sample.</li>
+<li><b>Collapse slump</b> — concrete falls apart and spreads flat; usually too wet, overdosed, or segregating.</li>
+<li><b>Slump loss</b> — loss of slump over time from hydration, heat, travel, waiting, and aggregate absorption.</li>
+<li><b>Yield</b> — actual volume a batch produces compared with the volume it was supposed to make. Short yield means the load makes fewer yards than ordered.</li>
+<li><b>Air content</b> — percent of tiny air bubbles in fresh concrete. Entrained air helps freeze-thaw durability and workability; too much can cut strength.</li>
+<li><b>Unit weight</b> — weight of one cubic foot of fresh concrete. Used with batch weights to check yield and air.</li>
+<li><b>Admixture</b> — chemical added in small doses to change slump, set time, air, strength gain, or durability. Dose is often ounces per hundredweight of cementitious (oz/cwt).</li>
+<li><b>Water reducer</b> — admixture that gives more slump at the same water, or the same slump with less water.</li>
+<li><b>MRWR</b> — mid-range water reducer. On the P35AFR ticket replay, MRWR is one of the printed admixture codes; it helps workability without simply adding water.</li>
+<li><b>High-range water reducer (HRWR)</b> — strong water reducer / superplasticizer for high slump or low w/c mixes. Powerful, so dose and timing matter.</li>
+<li><b>HYST</b> — hydration stabilizer code on the P35AFR ticket replay. Stabilizers slow hydration and extend working / slump-retention time. Plant product charts govern the exact product.</li>
+<li><b>CO2</b> — printed admixture / material code on the P35AFR ticket replay. Treat ticket codes as plant-specific: confirm the exact product and purpose from the plant admixture chart instead of guessing from the letters.</li>
+<li><b>Accelerator</b> — admixture that speeds setting and early strength gain, often used in cold weather or fast-turnaround work.</li>
+<li><b>Retarder</b> — admixture that slows setting, used for hot weather, long hauls, or large placements.</li>
+<li><b>Air entrainer</b> — admixture that creates a stable system of microscopic air bubbles for freeze-thaw resistance.</li>
+<li><b>Segregation</b> — separation of the mix: coarse stone sinks or piles up while mortar and water run away. Causes weak, honeycombed, uneven concrete.</li>
+<li><b>Bleeding</b> — water rising to the surface after placement as solids settle. Finishing bleed water back in weakens and dusts the surface.</li>
+<li><b>Finishing</b> — screeding, floating, troweling, edging, and texturing fresh concrete at the right time. Too early traps bleed water; too late tears the surface.</li>
+<li><b>Curing</b> — keeping concrete moist and at a suitable temperature after placement so cement can hydrate and gain strength and durability.</li>
+<li><b>Batch ticket</b> — record of mix, load size, required and actual weights, water, admixtures, truck, plant, time, and site water added.</li>
+<li><b>Trim water</b> — small approved water adjustment to reach slump while staying inside design w/c and the ticket To Add allowance.</li>
+<li><b>To Add</b> — water held back at the plant that may be added later under the ticket / spec rules. It is an allowance, not a suggestion to use it all blindly.</li>
+<li><b>Rejected load</b> — load refused because it fails spec or procedure, such as slump over maximum, w/c over design, wrong mix, excessive time / temperature, or contamination. Rejection is recorded; the load is not quietly fixed by watering it down.</li>
 </ul></div>
 </section>
 </main>
@@ -499,10 +829,26 @@ function slumpVerdict(slumpIn,targetSlumpIn){
  if(Math.abs(slumpIn-targetSlumpIn)<=1)return 'IN SPEC';
  return slumpIn>targetSlumpIn?'TOO WET':'TOO DRY';
 }
+
+function moisturePct(wetG,dryG){return dryG>0?((wetG-dryG)/dryG*100):0;}
+function slumpAfterWater(initialSlumpIn,addedGal,yards){return Math.max(0,initialSlumpIn+addedGal/Math.max(1,yards));}
+function siteWaterAllowanceGal(currentTotalWaterLb,cementitiousLb,maxWc){
+ return gallons(maxAddedWater(currentTotalWaterLb,cementitiousLb,maxWc));
+}
+function wcAfterSiteWater(currentTotalWaterLb,addedGal,cementitiousLb){
+ return waterCementRatio(currentTotalWaterLb+addedGal*8.34,cementitiousLb);
+}
+function driverOutcome(finalSlumpIn,targetSlumpIn,wc,maxWc,addedGal,revolutions){
+ if(wc>maxWc+0.001)return {accepted:false,reason:'REJECTED - w/c over the design max. Water broke the mix.'};
+ if(addedGal>0&&revolutions<30)return {accepted:false,reason:'NOT READY - added water was not remixed 30 revolutions.'};
+ if(Math.abs(finalSlumpIn-targetSlumpIn)<=1)return {accepted:true,reason:'ACCEPTED - slump in spec and w/c inside design.'};
+ return {accepted:false,reason:finalSlumpIn>targetSlumpIn?'REJECTED - too wet, slump over spec.':'REJECTED - too dry, slump under spec. Add inside allowance, remix, retest.'};
+}
+
 if(typeof module!=='undefined'&&module.exports){
  module.exports={MIXES:MIXES,dryWeight:dryWeight,wetWeight:wetWeight,freeWater:freeWater,
  waterCementRatio:waterCementRatio,gallons:gallons,batchCalc:batchCalc,
- toleranceCheck:toleranceCheck,maxAddedWater:maxAddedWater,variancePct:variancePct,canPressStep:canPressStep,stepFeedback:stepFeedback,slumpFromWater:slumpFromWater,slumpVerdict:slumpVerdict,STEP_NAMES:STEP_NAMES,TICKET:TICKET,ticketCalc:ticketCalc};
+ toleranceCheck:toleranceCheck,maxAddedWater:maxAddedWater,variancePct:variancePct,canPressStep:canPressStep,stepFeedback:stepFeedback,slumpFromWater:slumpFromWater,slumpVerdict:slumpVerdict,STEP_NAMES:STEP_NAMES,TICKET:TICKET,ticketCalc:ticketCalc,moisturePct:moisturePct,slumpAfterWater:slumpAfterWater,siteWaterAllowanceGal:siteWaterAllowanceGal,wcAfterSiteWater:wcAfterSiteWater,driverOutcome:driverOutcome};
 }
 
 if(typeof document!=='undefined'){
@@ -688,6 +1034,7 @@ function resetLive(msg){
  var patty=$('slumpPatty');if(patty){patty.setAttribute('rx','30');patty.setAttribute('ry','7');}
  var cone=$('slumpCone');if(cone)cone.setAttribute('opacity','1');
  setStatus('READY');
+ if(typeof resetDriverPhase==='function')resetDriverPhase();
  setFeedback(msg||'Press 1 SELECT MIX + YARDS to start the load.');
  renderCalc();
 }
@@ -754,7 +1101,7 @@ function tick(dt){
  }
  if(step===7){
   live.mixElapsed+=dt;
-  if(live.mixElapsed>=1.8){printTicket();advanceStep('Ticket printed. Load complete - truck 314 ready to roll.');}
+  if(live.mixElapsed>=1.8){printTicket();advanceStep('Ticket printed. Now the driver slumps his load at the job.');startDriverPhase();}
  }
 }
 function finishManual(key){
@@ -783,6 +1130,7 @@ function printTicket(){
   th+='<p>Water: '+fmt2(c.baseAggMoistureGal)+' gal (aggregate moisture) + '+fmt2(c.baseSandMoistureGal)+' gal (sand moisture) + '+fmt2(c.ticketBatchedWaterGal)+' gal (batch) = <b>Actual Water '+fmt1(c.actualWaterGal)+' gal</b>. <b>To Add '+fmt1(c.toAddGal)+' gal</b> held for site. Total design water '+fmt1(c.designWaterGal)+' gal.</p>';
   th+='<p>Design W/C <b>0.54</b> - Actual W/C <b>0.49</b> as printed. Slump: <b>'+(live.slump===null?'not tested':live.slump.toFixed(1)+' in - '+slumpVerdict(live.slump,live.slumpTarget))+'</b> (target 5 in).</p>';
   th+='<p>Adding all the To Add water at the site reaches the design 5 in slump without exceeding design w/c. More than that breaks w/c.</p>';
+  if(typeof driverState!=='undefined'&&driverState&&driverState.started){th+='<p><b>Driver site water added: '+fmt1(driverState.addedGal)+' gal.</b> Remix revolutions: '+driverState.revolutions+'. Final job slump: '+(driverState.finalSlump===null?'not retested':fmt1(driverState.finalSlump)+' in')+'. Final w/c: '+driverState.currentWc.toFixed(3)+' (design max 0.54).</p>';if(driverState.outcome)th+='<p><b>'+driverState.outcome.reason+'</b></p>';}
   th+='<p>Ticket replay for learning only - plant approved designs govern production.</p></div>';
   $('simOut').innerHTML=th;
   return;
@@ -801,6 +1149,7 @@ function printTicket(){
  html+='<tr><td>Water withheld (moisture)</td><td colspan="3">'+fmt(c.withheld)+' lb</td></tr>';
  html+='<tr><td>w/c design</td><td colspan="3">'+c.wc.toFixed(3)+'</td></tr>';
  html+='<tr><td>Slump</td><td colspan="3">'+(live.slump===null?'not tested':live.slump.toFixed(1)+' in - '+slumpVerdict(live.slump,live.slumpTarget))+'</td></tr>';
+ if(typeof driverState!=='undefined'&&driverState&&driverState.started){html+='<tr><td>Driver site water added</td><td colspan="3">'+fmt1(driverState.addedGal)+' gal, remix '+driverState.revolutions+' rev</td></tr>';html+='<tr><td>Final job slump / w/c</td><td colspan="3">'+(driverState.finalSlump===null?'not retested':fmt1(driverState.finalSlump)+' in')+' / '+driverState.currentWc.toFixed(3)+' (max '+driverState.maxWc.toFixed(3)+')</td></tr>';if(driverState.outcome)html+='<tr><td>Outcome</td><td colspan="3">'+driverState.outcome.reason+'</td></tr>';}
  html+='</table><p>Training example only - use plant approved designs.</p></div>';
  $('simOut').innerHTML=html;
 }
@@ -915,6 +1264,354 @@ $('mix').addEventListener('change',function(){
  $(id).addEventListener('change',function(){resetLive('Inputs changed. Press 1 SELECT MIX + YARDS.');});
 });
 resetLive();
+
+
+/* QC Lab: aggregate moisture tester */
+var aggTest={material:'sand',stage:0,trueMoisture:0,dryG:0,wetG:0,result:null,drying:false};
+function aggSetFeedback(t){$('aggFeedback').textContent=t;}
+function renderAggTest(){
+ var sand=aggTest.material==='sand';
+ $('aggSandBtn').classList.toggle('sel',sand);
+ $('aggStoneBtn').classList.toggle('sel',!sand);
+ $('aggMatRead').textContent=sand?'SAND':'STONE';
+ $('aggPile').setAttribute('class',sand?'sample-sand':'sample-stone');
+ $('aggPanFill').setAttribute('class',sand?'sample-sand':'sample-stone');
+ $('aggPanFill').setAttribute('opacity',aggTest.stage>=1?'1':'0');
+ $('aggDryPan').setAttribute('opacity',aggTest.stage>=3?'1':'0');
+ $('aggWetRead').textContent=aggTest.stage>=2?fmt(aggTest.wetG)+' g':'—';
+ $('aggDryRead').textContent=aggTest.stage>=4?fmt(aggTest.dryG)+' g':'—';
+ $('aggMoistRead').textContent=aggTest.result===null?'—':fmt1(aggTest.result)+'%';
+ $('aggScoopBtn').disabled=aggTest.stage!==0;
+ $('aggWeighWetBtn').disabled=aggTest.stage!==1;
+ $('aggDryBtn').disabled=aggTest.stage!==2||aggTest.drying;
+ $('aggWeighDryBtn').disabled=aggTest.stage!==3;
+ $('aggSendBtn').disabled=aggTest.result===null;
+}
+function resetAggTest(material){
+ aggTest.material=material||aggTest.material;
+ aggTest.stage=0;aggTest.trueMoisture=0;aggTest.dryG=0;aggTest.wetG=0;aggTest.result=null;aggTest.drying=false;
+ $('aggScaleRead').textContent='0 g';$('dryProgress').style.width='0%';
+ $('steam1').classList.remove('on');$('steam2').classList.remove('on');
+ aggSetFeedback('Fresh '+(aggTest.material==='sand'?'sand':'stone')+' sample ready. Scoop from the pile — take it from a few spots, not just the dry crust on top.');
+ renderAggTest();
+}
+$('aggSandBtn').addEventListener('click',function(){resetAggTest('sand');});
+$('aggStoneBtn').addEventListener('click',function(){resetAggTest('stone');});
+$('aggNewBtn').addEventListener('click',function(){resetAggTest(aggTest.material);});
+$('aggScoopBtn').addEventListener('click',function(){
+ var sand=aggTest.material==='sand';
+ aggTest.trueMoisture=sand?(1+Math.random()*7):(Math.random()*3);
+ aggTest.dryG=sand?(900+Math.random()*300):(1800+Math.random()*600);
+ aggTest.wetG=aggTest.dryG*(1+aggTest.trueMoisture/100);
+ aggTest.stage=1;beep(660);
+ aggSetFeedback('Sample scooped into the pan. Now weigh it wet — before any drying, before it sits and loses moisture.');
+ renderAggTest();
+});
+$('aggWeighWetBtn').addEventListener('click',function(){
+ aggTest.stage=2;$('aggScaleRead').textContent=fmt(aggTest.wetG)+' g';beep(880);
+ aggSetFeedback('Wet weight '+fmt(aggTest.wetG)+' g. That is dry rock plus all its water. Dry it completely next.');
+ renderAggTest();
+});
+$('aggDryBtn').addEventListener('click',function(){
+ if(aggTest.drying)return;
+ aggTest.drying=true;renderAggTest();
+ $('steam1').classList.add('on');$('steam2').classList.add('on');
+ aggSetFeedback('Drying on the hot plate / microwave. Stir it, drive every bit of water out — half-dry gives a low moisture number and a wet load.');
+ var pct=0;
+ var timer=setInterval(function(){
+  pct+=5;$('dryProgress').style.width=Math.min(100,pct)+'%';
+  if(pct>=100){
+   clearInterval(timer);aggTest.drying=false;aggTest.stage=3;
+   $('steam1').classList.remove('on');$('steam2').classList.remove('on');beep(990);
+   aggSetFeedback('Dry. No more steam, weight holding steady. Cool it a moment, then weigh it dry.');
+   renderAggTest();
+  }
+ },110);
+});
+$('aggWeighDryBtn').addEventListener('click',function(){
+ aggTest.stage=4;
+ aggTest.result=moisturePct(aggTest.wetG,aggTest.dryG);
+ $('aggScaleRead').textContent=fmt(aggTest.dryG)+' g';beep(990);
+ var waterG=aggTest.wetG-aggTest.dryG;
+ aggSetFeedback('Dry weight '+fmt(aggTest.dryG)+' g. Water driven off = '+fmt(aggTest.wetG)+' − '+fmt(aggTest.dryG)+' = '+fmt(waterG)+' g. Moisture = '+fmt(waterG)+' ÷ '+fmt(aggTest.dryG)+' × 100 = '+fmt1(aggTest.result)+'%. Send it to the batch panel so the next load is figured on today pile, not yesterday.');
+ renderAggTest();
+});
+$('aggSendBtn').addEventListener('click',function(){
+ if(aggTest.result===null)return;
+ var val=Math.round(aggTest.result*10)/10;
+ if(aggTest.material==='sand')$('sandM').value=val.toFixed(1);else $('stoneM').value=val.toFixed(1);
+ aggSetFeedback((aggTest.material==='sand'?'Sand':'Stone')+' moisture '+val.toFixed(1)+'% sent to the batch panel. Simulator reset — press 1 SELECT MIX + YARDS and watch batch water move.');
+ resetLive('QC Lab moisture updated: '+(aggTest.material==='sand'?'sand':'stone')+' '+val.toFixed(1)+'%. Press 1 SELECT MIX + YARDS.');
+ beep(990);
+});
+resetAggTest('sand');
+
+/* QC Lab: slump cone tester */
+var qcTest={stage:0,rod:0,result:null,shear:false};
+var QC_STEPS=['DAMPEN CONE + PLATE','FILL 1/3 — THEN ROD','ROD LAYER 1 (TAP = 5 RODS)','FILL 2/3 — THEN ROD','ROD LAYER 2 (TAP = 5 RODS)','FILL FULL + HEAP — THEN ROD','ROD LAYER 3 (TAP = 5 RODS)','STRIKE OFF LEVEL','LIFT CONE STRAIGHT UP','MEASURE WITH TAPE','TEST DONE — RETEST'];
+function qcSetFeedback(t){$('qcFeedback').textContent=t;}
+function qcBaseSlump(){
+ if(typeof driverState!=='undefined'&&driverState.finalSlump!==null)return {value:driverState.finalSlump,source:'driver final job slump'};
+ if(live.slump!==null)return {value:live.slump,source:'batched load in the Simulator'};
+ var target=parseFloat($('qcTarget').value)||4;
+ var trim=parseFloat($('qcTrim').value)||0;
+ return {value:Math.max(0,target+trim),source:'standalone target plus water trim'};
+}
+function renderQcTest(){
+ $('qcMainBtn').textContent=QC_STEPS[qcTest.stage];
+ $('qcCrookedBtn').disabled=qcTest.stage!==8;
+ var layer=qcTest.stage<=1?'—':(qcTest.stage<=2?'1 / 3':(qcTest.stage<=4?'2 / 3':(qcTest.stage<=9?'FULL':'DONE')));
+ $('qcLayerRead').textContent=layer;
+ $('qcRodRead').textContent=qcTest.rod+' / 25';
+ var fill=$('qcConeFill');
+ var fillD=qcTest.stage<=1?'M268 272 H372 L366 228 H274 Z':(qcTest.stage<=3?'M268 272 H372 L360 180 H280 Z':(qcTest.stage<=5?'M268 272 H372 L352 128 H288 Z':'M268 272 H372 L348 92 H292 Z'));
+ fill.setAttribute('d',fillD);
+ fill.setAttribute('opacity',qcTest.stage>=2&&qcTest.stage<8?'1':'0');
+ $('qcConeGroup').setAttribute('transform',qcTest.stage>=8?'translate(0,-120)':'translate(0,0)');
+ $('qcPatty').setAttribute('opacity',qcTest.stage>=8?'1':'0');
+ if(qcTest.result!==null){
+  var rx=34+qcTest.result*8;
+  $('qcPatty').setAttribute('rx',String(rx));
+  $('qcPatty').setAttribute('ry',String(6+qcTest.result*1.7));
+ }
+ $('qcTape').setAttribute('opacity',qcTest.stage>=9?'1':'0');
+ $('qcSlumpRead').textContent=qcTest.result===null?'not tested':fmt1(qcTest.result)+' in';
+ $('qcTapeRead').textContent=qcTest.result===null?'—':fmt1(qcTest.result)+' in';
+}
+function resetQcTest(msg){
+ qcTest.stage=0;qcTest.rod=0;qcTest.result=null;qcTest.shear=false;
+ qcSetFeedback(msg||'Press DAMPEN CONE + PLATE to start. If you batched a load in the Simulator, this test reads that load water accuracy.');
+ renderQcTest();
+}
+function qcRodTap(nextStage,layerName){
+ qcTest.rod+=5;beep(560);
+ if(qcTest.rod>=25){
+  qcTest.rod=0;qcTest.stage=nextStage;
+  qcSetFeedback(layerName+' rodded 25 times, evenly over the surface. '+(nextStage>=7?'Now strike off level with the bar.':'Fill the next layer.'));
+ }else{
+  qcSetFeedback('Rodding '+layerName+': '+qcTest.rod+' of 25. Push through this layer, do not pound the base plate.');
+ }
+ renderQcTest();
+}
+function qcLift(crooked){
+ var base=qcBaseSlump();
+ qcTest.stage=9;
+ if(crooked){
+  qcTest.shear=true;qcTest.result=null;beep(220);
+  qcSetFeedback('Shear slump — the patty slid sideways because the cone came up crooked. That test is no good. Retest with a fresh sample and lift straight up.');
+ }else{
+  qcTest.shear=false;qcTest.result=Math.round(base.value*2)/2;beep(880);
+  qcSetFeedback('Cone lifted straight and steady. Patty settled even. Now measure with the tape: cone top down to the center of the concrete.');
+ }
+ renderQcTest();
+}
+$('qcMainBtn').addEventListener('click',function(){
+ var st=qcTest.stage;
+ if(st===0){qcTest.stage=1;qcSetFeedback('Cone and plate damp, not dripping. Dry tools steal water and read low. Fill the first third.');}
+ else if(st===1){qcTest.stage=2;qcTest.rod=0;qcSetFeedback('First third in. Rod it 25 times — tap the button, each tap is 5 rods.');}
+ else if(st===2){qcRodTap(3,'Layer 1');return;}
+ else if(st===3){qcTest.stage=4;qcTest.rod=0;qcSetFeedback('Second third in, heaped a little. Rod 25 times through into the layer below.');}
+ else if(st===4){qcRodTap(5,'Layer 2');return;}
+ else if(st===5){qcTest.stage=6;qcTest.rod=0;qcSetFeedback('Filled full and heaped above the cone. Rod the top layer 25 times.');}
+ else if(st===6){qcRodTap(7,'Layer 3');return;}
+ else if(st===7){qcTest.stage=8;qcSetFeedback('Struck off level, spilled concrete cleared from around the base. Feet on the cone tabs, lift straight up — or try crooked once to see a shear.');}
+ else if(st===8){qcLift(false);return;}
+ else if(st===9){
+  if(qcTest.shear){resetQcTest('Shear slump thrown out. Fresh sample, damp cone, lift straight this time.');return;}
+  qcTest.stage=10;
+  var target=parseFloat($('qcTarget').value)||4;
+  var base=qcBaseSlump();
+  var verdict=slumpVerdict(qcTest.result,target);
+  qcSetFeedback('Measured '+fmt1(qcTest.result)+' in — '+verdict+' against a '+fmt1(target)+' in target. Reading came from: '+base.source+'. '+(verdict==='IN SPEC'?'Good load. Record it and go.':(verdict==='TOO WET'?'Too much water somewhere: moisture, batch water, or site addition.':'Too dry: check moisture numbers and water withheld before blaming the mix.')));
+ }
+ else{resetQcTest();return;}
+ beep(660);renderQcTest();
+});
+$('qcCrookedBtn').addEventListener('click',function(){if(qcTest.stage===8)qcLift(true);});
+$('qcRetestBtn').addEventListener('click',function(){resetQcTest('Fresh sample. Dampen, three layers, 25 rods each, strike, lift straight, measure.');});
+$('qcToSimBtn').addEventListener('click',function(){
+ document.querySelectorAll('nav button').forEach(function(b){if(b.dataset.tab==='sim')b.click();});
+});
+$('qcSlumpDefsBtn').addEventListener('click',function(){
+ document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('active',x.dataset.tab==='ref');});
+ document.querySelectorAll('main section').forEach(function(sec){sec.classList.toggle('show',sec.id==='ref');});
+ var target=$('slumpDefinitions');
+ if(target&&target.scrollIntoView)target.scrollIntoView({behavior:'smooth',block:'start'});
+});
+resetQcTest();
+
+/* Driver slumps his load after batching */
+var driverState={started:false,phase:'idle',testStage:0,initialSlump:null,currentSlump:null,finalSlump:null,
+ addedGal:0,allowanceGal:0,maxWc:0,currentWc:0,baseWc:0,revolutions:0,outcome:null,yards:8,target:4,penalty:false,spinTimer:null};
+function drvSetFeedback(t){$('drvFeedback').textContent=t;}
+function driverWc(){
+ if(!driverState.started)return 0;
+ if(lastCalc&&lastCalc.ticket){
+  if(driverState.allowanceGal<=0)return driverState.baseWc;
+  return driverState.baseWc+(driverState.maxWc-driverState.baseWc)*Math.min(1,driverState.addedGal/driverState.allowanceGal);
+ }
+ return wcAfterSiteWater(driverState.baseTotalWaterLb,driverState.addedGal,lastCalc?lastCalc.cementitious:1);
+}
+function renderDriver(){
+ var d=driverState;
+ if(!d)return;
+ $('driverPhase').classList.toggle('show',d.started);
+ $('drvTarget').textContent=d.started?fmt1(d.target)+' in':'-';
+ $('drvAllowance').textContent=d.started?fmt1(Math.max(0,d.allowanceGal-d.addedGal))+' gal':'-';
+ $('drvAdded').textContent=fmt1(d.addedGal)+' gal';
+ d.currentWc=driverWc();
+ $('drvWc').textContent=d.started?d.currentWc.toFixed(3)+' / '+d.maxWc.toFixed(3):'-';
+ $('drvSlumpRead').textContent=d.currentSlump===null?'not tested':fmt1(d.currentSlump)+' in';
+ $('drvWaterRead').textContent=fmt1(d.addedGal)+' gal added';
+ var gal=parseFloat($('drvGallons').value)||0;
+ $('drvGalRead').textContent=fmt1(gal)+' gal';
+ var remaining=Math.max(0,d.allowanceGal-d.addedGal);
+ var over=gal>remaining+0.001;
+ $('drvAddBtn').disabled=!(d.phase==='decide'&&gal>0&&!over);
+ $('drvNoWaterBtn').disabled=d.phase!=='decide';
+ $('drvSpinBtn').disabled=d.phase!=='remix';
+ $('drvFinishBtn').disabled=d.phase!=='finish';
+ $('drvTestBtn').disabled=!(d.phase==='test1'||d.phase==='test2');
+ var labels=['DAMPEN CONE + PLATE','FILL 1/3 + ROD 25','FILL 2/3 + ROD 25','FILL FULL + ROD 25','STRIKE OFF LEVEL','LIFT CONE STRAIGHT UP','MEASURE WITH TAPE'];
+ $('drvTestBtn').textContent=(d.phase==='test1'||d.phase==='test2')?labels[d.testStage]:'SLUMP TEST';
+ $('drvRevRead').textContent=d.revolutions+' / 30 REV';
+ var fill=$('drvConeFill');
+ fill.setAttribute('opacity',d.testStage>=1&&d.testStage<5&&(d.phase==='test1'||d.phase==='test2')?'1':'0');
+ $('drvPatty').setAttribute('opacity',d.testStage>=5?'1':'0');
+ if(d.currentSlump!==null)$('drvPatty').setAttribute('rx',String(34+d.currentSlump*8));
+ var wl=$('drvWaterLevel');
+ if(wl){var frac=d.allowanceGal?Math.min(1,d.addedGal/d.allowanceGal):0;wl.setAttribute('height',String(80*(1-frac*0.8)));wl.setAttribute('y',String(112+64*frac));}
+ if(over&&d.phase==='decide'){
+  drvSetFeedback('STOP — '+fmt1(gal)+' gal is past the '+fmt1(remaining)+' gal allowance left. That breaks design w/c ('+d.maxWc.toFixed(3)+' max). Back it down. Water past the ticket is strength out of the load.');
+ }
+}
+function resetDriverPhase(){
+ if(!driverState)return;
+ if(driverState.spinTimer){clearInterval(driverState.spinTimer);driverState.spinTimer=null;}
+ driverState={started:false,phase:'idle',testStage:0,initialSlump:null,currentSlump:null,finalSlump:null,
+  addedGal:0,allowanceGal:0,maxWc:0,currentWc:0,baseWc:0,baseTotalWaterLb:0,revolutions:0,outcome:null,yards:8,target:4,penalty:false,spinTimer:null};
+ if($('drvGallons'))$('drvGallons').value=0;
+ renderDriver();
+}
+function startDriverPhase(){
+ var inp=currentInputs(),c=lastCalc,d=driverState;
+ d.started=true;d.phase='test1';d.testStage=0;d.yards=inp.yards;d.target=live.slumpTarget;
+ d.addedGal=0;d.revolutions=0;d.finalSlump=null;d.outcome=null;d.penalty=false;
+ if(c.ticket){
+  d.allowanceGal=c.toAddGal;d.maxWc=0.54;d.baseWc=0.49;
+  d.initialSlump=Math.max(0.5,(live.slump===null?5:live.slump)-d.allowanceGal/Math.max(1,inp.yards));
+ }else{
+  d.maxWc=c.wc+0.03;
+  d.baseTotalWaterLb=live.actual.water+c.withheld;
+  d.baseWc=waterCementRatio(d.baseTotalWaterLb,c.cementitious);
+  d.allowanceGal=siteWaterAllowanceGal(d.baseTotalWaterLb,c.cementitious,d.maxWc);
+  d.initialSlump=Math.max(0.5,(live.slump===null?d.target:live.slump)-1.5);
+ }
+ d.currentSlump=null;
+ $('drvGallons').max=Math.max(10,Math.ceil(d.allowanceGal*1.5));
+ $('drvGallons').value=0;
+ drvSetFeedback('At the job. Plant slump was '+(live.slump===null?'not tested':fmt1(live.slump)+' in')+'. Slump test the load here before any water goes in — travel and time change it.');
+ renderDriver();
+ var el=$('driverPhase');
+ if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('drvTestBtn').addEventListener('click',function(){
+ var d=driverState;
+ if(d.phase!=='test1'&&d.phase!=='test2')return;
+ var msgs=['Cone and plate damp. Fill the first third.','First third rodded 25. Fill the second third.','Second third rodded 25. Fill full and heap it.','Top layer rodded 25. Strike off level.','Struck level, base cleared. Lift straight up, steady.','Cone up clean. Measure the drop with the tape.'];
+ if(d.testStage<6){
+  drvSetFeedback(msgs[d.testStage]);d.testStage++;beep(660);renderDriver();return;
+ }
+ /* measure */
+ if(d.phase==='test1'){
+  d.currentSlump=Math.round(d.initialSlump*2)/2;
+  d.phase='decide';
+  var verdict=slumpVerdict(d.currentSlump,d.target);
+  drvSetFeedback('Job slump '+fmt1(d.currentSlump)+' in — '+verdict+' (target '+fmt1(d.target)+' in). Allowance left '+fmt1(d.allowanceGal)+' gal. '+(verdict==='IN SPEC'?'Load is right. Adding water now only hurts w/c — that costs you in feedback.':(verdict==='TOO DRY'?'Dry load. Add inside the allowance, remix 30 revolutions, retest.':'Wet load. No water. Record it and call dispatch/QC per procedure.')));
+ }else{
+  d.finalSlump=Math.round(slumpAfterWater(d.initialSlump,d.addedGal,d.yards)*2)/2;
+  d.currentSlump=d.finalSlump;
+  d.phase='finish';
+  drvSetFeedback('Retest: '+fmt1(d.finalSlump)+' in — '+slumpVerdict(d.finalSlump,d.target)+' (target '+fmt1(d.target)+' in). Record the added water on the ticket and finish.');
+ }
+ beep(990);renderDriver();
+});
+function drvSetGallons(v){
+ var max=parseFloat($('drvGallons').max)||45;
+ v=Math.max(0,Math.min(max,Math.round(v*10)/10));
+ $('drvGallons').value=v;
+ if(driverState.phase==='decide'&&v<=Math.max(0,driverState.allowanceGal-driverState.addedGal)+0.001){
+  var projected=slumpAfterWater(driverState.initialSlump,driverState.addedGal+v,driverState.yards);
+  drvSetFeedback(fmt1(v)+' gal would take slump to about '+fmt1(projected)+' in (target '+fmt1(driverState.target)+' in). Roughly 1 inch per gallon per yard.');
+ }
+ renderDriver();
+}
+$('drvGallons').addEventListener('input',function(){drvSetGallons(parseFloat($('drvGallons').value)||0);});
+$('drvPlus1').addEventListener('click',function(){drvSetGallons((parseFloat($('drvGallons').value)||0)+1);});
+$('drvMinus1').addEventListener('click',function(){drvSetGallons((parseFloat($('drvGallons').value)||0)-1);});
+$('drvPlus5').addEventListener('click',function(){drvSetGallons((parseFloat($('drvGallons').value)||0)+5);});
+$('drvMinus5').addEventListener('click',function(){drvSetGallons((parseFloat($('drvGallons').value)||0)-5);});
+$('drvAddBtn').addEventListener('click',function(){
+ var d=driverState,gal=parseFloat($('drvGallons').value)||0;
+ var remaining=Math.max(0,d.allowanceGal-d.addedGal);
+ if(gal>remaining+0.001){
+  drvSetFeedback('BLOCKED — past the allowance breaks design w/c. Max you can add now is '+fmt1(remaining)+' gal.');
+  beep(220);return;
+ }
+ if(d.currentSlump!==null&&slumpVerdict(d.currentSlump,d.target)==='IN SPEC'){
+  d.penalty=true;
+  drvSetFeedback('Penalty: slump was already in spec and you added water anyway. That is how good loads get ruined at the job.');
+ }else{
+  drvSetFeedback(fmt1(gal)+' gal in the drum. Now remix: hold SPIN for 30 revolutions at mixing speed before retesting.');
+ }
+ d.addedGal+=gal;d.phase='remix';d.revolutions=0;
+ $('drvGallons').value=0;beep(770);renderDriver();
+});
+$('drvNoWaterBtn').addEventListener('click',function(){
+ var d=driverState;
+ d.finalSlump=d.currentSlump;d.phase='finish';
+ drvSetFeedback('No water added. '+(slumpVerdict(d.currentSlump,d.target)==='IN SPEC'?'Right call — in-spec load left alone.':'Recorded as-is. ')+'Record on the ticket and finish.');
+ beep(880);renderDriver();
+});
+function drvSpinStart(ev){
+ if(ev&&ev.preventDefault)ev.preventDefault();
+ var d=driverState;
+ if(d.phase!=='remix'||d.spinTimer)return;
+ d.spinTimer=setInterval(function(){
+  d.revolutions++;
+  if(d.revolutions>=30){
+   d.revolutions=30;clearInterval(d.spinTimer);d.spinTimer=null;
+   d.phase='test2';d.testStage=0;
+   drvSetFeedback('30 revolutions done — water is mixed through the load. Retest the slump with the cone.');
+   beep(990);
+  }
+  renderDriver();
+ },60);
+}
+function drvSpinStop(){
+ if(driverState.spinTimer){clearInterval(driverState.spinTimer);driverState.spinTimer=null;}
+ if(driverState.phase==='remix')drvSetFeedback('Drum stopped at '+driverState.revolutions+' of 30 revolutions. Hold SPIN again — short mixing gives a false slump reading.');
+ renderDriver();
+}
+$('drvSpinBtn').addEventListener('pointerdown',drvSpinStart);
+$('drvSpinBtn').addEventListener('pointerup',drvSpinStop);
+$('drvSpinBtn').addEventListener('pointerleave',drvSpinStop);
+$('drvSpinBtn').addEventListener('pointercancel',drvSpinStop);
+$('drvFinishBtn').addEventListener('click',function(){
+ var d=driverState;
+ d.currentWc=driverWc();
+ d.outcome=driverOutcome(d.finalSlump,d.target,d.currentWc,d.maxWc,d.addedGal,d.addedGal>0?d.revolutions:30);
+ d.phase='done';
+ printTicket();
+ drvSetFeedback(d.outcome.reason+' Ticket updated: '+fmt1(d.addedGal)+' gal site water, '+d.revolutions+' remix revolutions, final slump '+fmt1(d.finalSlump)+' in, final w/c '+d.currentWc.toFixed(3)+(d.penalty?' — with the in-spec watering penalty noted.':'.'));
+ setStatus(d.outcome.accepted?'LOAD ACCEPTED':'LOAD REJECTED');
+ beep(d.outcome.accepted?990:220);
+ renderDriver();
+ var out=$('simOut');
+ if(out&&out.scrollIntoView)out.scrollIntoView({behavior:'smooth',block:'start'});
+});
+renderDriver();
+
 
 /* Practice scenarios */
 var score=0,answered=0,qIndex=0,locked=false;

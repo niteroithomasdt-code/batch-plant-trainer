@@ -22,10 +22,22 @@ moisture tests, tolerances, and procedures.
    overshoot/undershoot drives tolerance lights, slump result, and ticket
    variance. HOLD pauses plant and timers; RESET empties. Moisture inputs drive
    the corrected targets and water withheld.
-3. **Practice** — shuffled scenarios (moisture swings, short load, site water
+3. **QC Lab** — hands-on tools. Aggregate tester: scoop a sand or stone sample,
+   weigh wet, dry it, weigh dry, moisture % worked out step by step, then send
+   the moisture straight to the batch panel. Slump tester: dampen cone, three
+   layers rodded 25 times each, strike off, lift straight (crooked lift shows a
+   shear slump and forces a retest), measure with the tape. Reads the batched
+   load's water accuracy when a load exists, standalone target otherwise.
+4. **Driver slumps his load** — after discharge/ticket, a new phase at the job:
+   driver cone-tests the load, adds water only inside the ticket allowance
+   (P35AFR: 30.4 gal; generic mixes: computed w/c headroom, blocked past it),
+   remixes 30 revolutions holding the spin button, retests, and the added
+   water, revolutions, final slump and w/c are recorded on the ticket with an
+   accept/reject outcome. Watering an in-spec load is penalized in feedback.
+5. **Practice** — shuffled scenarios (moisture swings, short load, site water
    within the w/c limit, scale tolerances, stale moisture, empty admixture tote),
    multiple choice plus numeric entry, instant feedback with worked math, score tracking.
-4. **Reference** — moisture correction formulas, w/c, yield check, typical
+6. **Reference** — moisture correction formulas, w/c, yield check, typical
    tolerances, glossary.
 
 ## Math
