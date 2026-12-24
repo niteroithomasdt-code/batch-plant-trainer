@@ -105,3 +105,10 @@ to lock orientation, so the app prompts instead of forcing rotation.
 
 No app store, no account. First load needs internet; after that the service
 worker serves the app offline and updates itself when a new build is online.
+
+## Copyright
+
+© 2026 Niteroi Thomas. All rights reserved.
+
+Batch Plant Trainer is the confirmed product name (Dec 24, 2026). No copying,
+distribution, resale, or sublicensing without written permission.
